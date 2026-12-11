@@ -30,7 +30,7 @@ html, body {
     overflow: hidden;
 }
 
-* {
+- {
     box-sizing: border-box;
 }
 
@@ -167,7 +167,7 @@ html, body {
     top: 70px;
     bottom: 0;
     padding: 28px;
-    overflow: hidden;
+    overflow-y: auto;
 }
 
 .smallTitle {
@@ -215,26 +215,6 @@ html, body {
     color: #777777;
     font-size: 12px;
     margin-top: 8px;
-}
-
-.subscriptionButton {
-    position: absolute;
-    right: 25px;
-    top: 28px;
-    width: 210px;
-    height: 42px;
-    background: #10251a;
-    border: 1px solid #00ff88;
-    border-radius: 7px;
-    color: #00ff88;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.subscriptionButton:hover {
-    background: #17623e;
-    color: white;
 }
 
 .playButton {
@@ -327,9 +307,8 @@ html, body {
 }
 
 .footer {
-    position: absolute;
-    bottom: 13px;
-    left: 28px;
+    margin-top: 22px;
+    padding-bottom: 15px;
     color: #3f4944;
     font-size: 9px;
     letter-spacing: 1px;
@@ -421,6 +400,58 @@ html, body {
 
 .updateLater:hover {
     background: #303b34;
+}
+
+.comingSoonBox {
+    position: absolute;
+    width: 440px;
+    left: 50%;
+    top: 50%;
+    margin-left: -220px;
+    margin-top: -135px;
+    padding: 38px 35px;
+    text-align: center;
+    background: #0c1310;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #003d20;
+}
+
+.comingSoonBrand {
+    color: #00ff88;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+.comingSoonTitle {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.comingSoonText {
+    color: #888888;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.comingSoonOkButton {
+    width: 160px;
+    height: 42px;
+    background: #00c853;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comingSoonOkButton:hover {
+    background: #00e866;
 }
 
 .loginBox {
@@ -649,209 +680,6 @@ html, body {
 }
 
 
-/* SUBSCRIPTION */
-
-.subscriptionBox {
-    position: absolute;
-    width: 620px;
-    left: 50%;
-    top: 50%;
-    margin-left: -310px;
-    margin-top: -295px;
-    padding: 28px;
-    text-align: center;
-    background: #0c1310;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
-    box-shadow: 0 0 35px #003d20;
-}
-
-.subscriptionBrand {
-    color: #00ff88;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 10px;
-}
-
-.subscriptionTitle {
-    color: white;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.trialNotice {
-    color: #ffaa00;
-    font-size: 11px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.plan {
-    display: inline-block;
-    width: 47%;
-    height: 55px;
-    margin: 4px;
-    background: #0a0f0c;
-    border: 1px solid #1d3528;
-    border-radius: 6px;
-    color: white;
-    cursor: pointer;
-    text-align: left;
-    padding: 0 15px;
-}
-
-.plan:hover {
-    background: #10251a;
-    border-color: #00ff88;
-}
-
-.planName {
-    display: inline-block;
-    width: 55%;
-    color: #aaaaaa;
-    font-size: 12px;
-    font-weight: bold;
-    line-height: 53px;
-}
-
-.planPrice {
-    display: inline-block;
-    width: 40%;
-    color: #00ff88;
-    font-size: 13px;
-    font-weight: bold;
-    text-align: right;
-}
-
-.codeArea {
-    margin-top: 18px;
-    padding: 16px;
-    background: #0a0f0c;
-    border: 1px solid #19291f;
-    border-radius: 6px;
-}
-
-.codeTitle {
-    color: #aaaaaa;
-    font-size: 10px;
-    letter-spacing: 1px;
-    font-weight: bold;
-    margin-bottom: 9px;
-}
-
-.codeInput {
-    width: 100%;
-    height: 42px;
-    background: white;
-    color: black;
-    border: 1px solid #385043;
-    border-radius: 4px;
-    text-align: center;
-    font-size: 17px;
-    letter-spacing: 4px;
-    outline: none;
-}
-
-.selectedPlan {
-    color: #00ff88;
-    font-size: 11px;
-    margin-top: 10px;
-    font-weight: bold;
-}
-
-.codeError {
-    display: none;
-    color: #ff4444;
-    font-size: 11px;
-    font-weight: bold;
-    margin-top: 8px;
-}
-
-.activateButton {
-    width: 100%;
-    height: 42px;
-    margin-top: 12px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.activateButton:hover {
-    background: #00e866;
-}
-
-.subscriptionClose {
-    width: 100%;
-    height: 40px;
-    margin-top: 12px;
-    background: #1a211d;
-    border: 1px solid #29382f;
-    border-radius: 5px;
-    color: #aaaaaa;
-    font-size: 12px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.subscriptionClose:hover {
-    background: #222c26;
-    color: white;
-}
-
-.expiredBox {
-    position: absolute;
-    width: 500px;
-    left: 50%;
-    top: 50%;
-    margin-left: -250px;
-    margin-top: -190px;
-    padding: 45px 35px;
-    text-align: center;
-    background: #0c1310;
-    border: 1px solid #ff4444;
-    border-radius: 8px;
-}
-
-.expiredTitle {
-    color: #ff4444;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 15px;
-}
-
-.expiredText {
-    color: #999999;
-    font-size: 12px;
-    line-height: 1.7;
-}
-
-.expiredButton {
-    width: 210px;
-    height: 43px;
-    margin-top: 22px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.timerActive {
-    color: #00ff88;
-}
-
-.timerExpired {
-    color: #ff4444;
-}
-
-
 /* WHATS NEW */
 
 .whatsNewBox {
@@ -943,28 +771,6 @@ Dim settingsLocked
 Dim restartFlagFile
 
 
-'========================================================
-' SUBSCRIPTION VARIABLES
-'========================================================
-
-Dim subscriptionFolder
-Dim subscriptionFile
-
-Dim subscriptionPlan
-Dim subscriptionStart
-Dim subscriptionEnd
-
-Dim selectedPlan
-Dim selectedPrice
-Dim selectedSeconds
-
-Dim subscriptionActive
-
-Const ACTIVATION_CODE = "0000000000"
-
-Const LIFETIME_SECONDS = 9999999999
-
-
 Set shell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
@@ -973,7 +779,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 ' VERSION
 '========================================================
 
-launcherVersion = "6.3"
+launcherVersion = "6.9"
 updateVersion = ""
 
 githubVersionText = ""
@@ -1051,28 +857,6 @@ githubWhatsNew = _
 
 
 '========================================================
-' SUBSCRIPTION STORAGE
-'========================================================
-
-subscriptionFolder = _
-shell.ExpandEnvironmentStrings("%APPDATA%") & _
-"\JaidenGaming"
-
-subscriptionFile = _
-subscriptionFolder & "\subscription.dat"
-
-
-subscriptionPlan = ""
-subscriptionStart = 0
-subscriptionEnd = 0
-subscriptionActive = False
-
-selectedPlan = ""
-selectedPrice = 0
-selectedSeconds = 0
-
-
-'========================================================
 ' LOGIN
 '========================================================
 
@@ -1093,10 +877,6 @@ settingsLocked = False
 '========================================================
 
 Sub Window_OnLoad
-
-    LoadSubscription
-
-    CheckSubscription
 
     CheckStatus
 
@@ -2189,17 +1969,6 @@ End Sub
 
 Sub PlayGame
 
-    CheckSubscription
-
-    If subscriptionActive = False Then
-
-        OpenSubscription
-
-        Exit Sub
-
-    End If
-
-
     If Not fso.FileExists(gtaExe) Then
 
         MsgBox _
@@ -2239,6 +2008,20 @@ Sub PlayGame
     shell.Run """" & gtaExe & """", 1, False
 
     window.setTimeout "StartSJGaming", 10000
+
+End Sub
+
+
+Sub PlayGameVI
+
+    document.getElementById("comingSoonOverlay").style.display = "block"
+
+End Sub
+
+
+Sub CloseComingSoon
+
+    document.getElementById("comingSoonOverlay").style.display = "none"
 
 End Sub
 
@@ -2512,603 +2295,6 @@ End Sub
 
 
 '========================================================
-' SUBSCRIPTION
-'========================================================
-
-Sub OpenSubscription
-
-    CheckSubscription
-
-    document.getElementById("subscriptionOverlay").style.display = "block"
-
-    UpdateSubscriptionWindow
-
-End Sub
-
-
-Sub CloseSubscription
-
-    document.getElementById("subscriptionOverlay").style.display = "none"
-
-End Sub
-
-
-'========================================================
-' PLAN SELECTION
-'========================================================
-
-Sub SelectPlan(planName, price, seconds)
-
-    selectedPlan = planName
-
-    selectedPrice = price
-
-    selectedSeconds = seconds
-
-
-    document.getElementById("selectedPlan").innerHTML = _
-        "SELECTED: " & selectedPlan & _
-        " - AED " & selectedPrice
-
-
-    document.getElementById("codeError").style.display = "none"
-
-    document.getElementById("activationCode").focus
-
-End Sub
-
-
-Sub SelectOneMinute
-
-    SelectPlan "1 MINUTE", 1, 60
-
-End Sub
-
-
-Sub SelectOneDay
-
-    SelectPlan "1 HOUR", 30, 3600
-
-End Sub
-
-
-Sub SelectThreeDays
-
-    SelectPlan "3 HOURS", 50, 10800
-
-End Sub
-
-
-Sub SelectSevenDays
-
-    SelectPlan "7 DAYS", 70, 604800
-
-End Sub
-
-
-Sub SelectOneMonth
-
-    SelectPlan "1 MONTH", 100, 2592000
-
-End Sub
-
-
-Sub SelectSixMonths
-
-    SelectPlan "6 MONTHS", 500, 15552000
-
-End Sub
-
-
-Sub SelectOneYear
-
-    SelectPlan "1 YEAR", 1000, 31536000
-
-End Sub
-
-
-'========================================================
-' LIFETIME
-'========================================================
-
-Sub SelectLifetime
-
-    selectedPlan = "LIFETIME"
-
-    selectedPrice = 3000
-
-    selectedSeconds = LIFETIME_SECONDS
-
-
-    document.getElementById("selectedPlan").innerHTML = _
-        "SELECTED: LIFETIME - AED 3,000"
-
-
-    document.getElementById("codeError").style.display = "none"
-
-    document.getElementById("activationCode").focus
-
-End Sub
-
-
-'========================================================
-' ACTIVATE SUBSCRIPTION
-'========================================================
-
-Sub ActivateSubscription
-
-    Dim enteredCode
-
-    enteredCode = _
-        Trim(document.getElementById("activationCode").value)
-
-
-    If selectedPlan = "" Then
-
-        document.getElementById("codeError").style.display = "block"
-
-        document.getElementById("codeError").innerHTML = _
-            "PLEASE SELECT A SUBSCRIPTION PLAN FIRST."
-
-        Exit Sub
-
-    End If
-
-
-    If enteredCode <> ACTIVATION_CODE Then
-
-        document.getElementById("codeError").style.display = "block"
-
-        document.getElementById("codeError").innerHTML = _
-            "INVALID ACTIVATION CODE. PLEASE ENTER THE CORRECT 10-DIGIT CODE."
-
-        Exit Sub
-
-    End If
-
-
-    subscriptionPlan = selectedPlan
-
-    subscriptionStart = UnixTime()
-
-
-    If UCase(subscriptionPlan) = "LIFETIME" Then
-
-        subscriptionEnd = 0
-
-    Else
-
-        subscriptionEnd = _
-            subscriptionStart + selectedSeconds
-
-    End If
-
-
-    subscriptionActive = True
-
-
-    SaveSubscription
-
-
-    document.getElementById("codeError").style.display = "none"
-
-    document.getElementById("activationCode").value = ""
-
-
-    UpdateSubscriptionDisplay
-
-    UpdateSubscriptionWindow
-
-
-    MsgBox _
-        "Subscription activated successfully!" & _
-        vbCrLf & vbCrLf & _
-        "Plan: " & subscriptionPlan & _
-        vbCrLf & _
-        "Price: AED " & selectedPrice & _
-        vbCrLf & vbCrLf & _
-        "Your subscription is now active.", _
-        vbInformation, _
-        "JAIDEN GAMING"
-
-End Sub
-
-
-'========================================================
-' SAVE SUBSCRIPTION
-'========================================================
-
-Sub SaveSubscription
-
-    Dim ts
-
-    On Error Resume Next
-
-
-    If Not fso.FolderExists(subscriptionFolder) Then
-
-        fso.CreateFolder subscriptionFolder
-
-    End If
-
-
-    Set ts = fso.CreateTextFile(subscriptionFile, True)
-
-    ts.WriteLine subscriptionPlan
-
-    ts.WriteLine CStr(subscriptionStart)
-
-    ts.WriteLine CStr(subscriptionEnd)
-
-    ts.Close
-
-
-    On Error GoTo 0
-
-End Sub
-
-
-'========================================================
-' LOAD SUBSCRIPTION
-'========================================================
-
-Sub LoadSubscription
-
-    Dim ts
-
-    subscriptionPlan = ""
-
-    subscriptionStart = 0
-
-    subscriptionEnd = 0
-
-    subscriptionActive = False
-
-
-    If Not fso.FileExists(subscriptionFile) Then
-
-        Exit Sub
-
-    End If
-
-
-    On Error Resume Next
-
-
-    Set ts = fso.OpenTextFile( _
-        subscriptionFile, _
-        1, _
-        False)
-
-
-    If Err.Number <> 0 Then
-
-        Err.Clear
-
-        On Error GoTo 0
-
-        Exit Sub
-
-    End If
-
-
-    If Not ts.AtEndOfStream Then
-
-        subscriptionPlan = Trim(ts.ReadLine)
-
-    End If
-
-
-    If Not ts.AtEndOfStream Then
-
-        subscriptionStart = CDbl(Trim(ts.ReadLine))
-
-    End If
-
-
-    If Not ts.AtEndOfStream Then
-
-        subscriptionEnd = CDbl(Trim(ts.ReadLine))
-
-    End If
-
-
-    ts.Close
-
-
-    On Error GoTo 0
-
-End Sub
-
-
-'========================================================
-' CHECK SUBSCRIPTION
-'========================================================
-
-Sub CheckSubscription
-
-    If UCase(Trim(subscriptionPlan)) = "LIFETIME" Then
-
-        subscriptionActive = True
-
-        UpdateSubscriptionDisplay
-
-        Exit Sub
-
-    End If
-
-
-    If subscriptionEnd <= 0 Then
-
-        subscriptionActive = False
-
-        UpdateSubscriptionDisplay
-
-        Exit Sub
-
-    End If
-
-
-    If UnixTime() >= subscriptionEnd Then
-
-        If subscriptionActive = True Then
-
-            subscriptionActive = False
-
-            SaveSubscription
-
-            ShowExpiredScreen
-
-        Else
-
-            subscriptionActive = False
-
-        End If
-
-    Else
-
-        subscriptionActive = True
-
-    End If
-
-
-    UpdateSubscriptionDisplay
-
-End Sub
-
-
-'========================================================
-' DASHBOARD SUBSCRIPTION DISPLAY
-'========================================================
-
-Sub UpdateSubscriptionDisplay
-
-    Dim remaining
-
-
-    If subscriptionActive = True Then
-
-        document.getElementById("subscriptionStatus").innerHTML = _
-            "<span class='ready'>ACTIVE</span>"
-
-
-        document.getElementById("subscriptionPlanDisplay").innerHTML = _
-            subscriptionPlan
-
-
-        If UCase(Trim(subscriptionPlan)) = "LIFETIME" Then
-
-            document.getElementById("subscriptionTimeDisplay").innerHTML = _
-                "LIFETIME"
-
-        Else
-
-            remaining = subscriptionEnd - UnixTime()
-
-            If remaining < 0 Then remaining = 0
-
-            document.getElementById("subscriptionTimeDisplay").innerHTML = _
-                FormatDuration(remaining)
-
-        End If
-
-
-    Else
-
-        document.getElementById("subscriptionStatus").innerHTML = _
-            "<span class='error'>TRIAL / EXPIRED</span>"
-
-        document.getElementById("subscriptionPlanDisplay").innerHTML = _
-            "TRIAL VERSION"
-
-        document.getElementById("subscriptionTimeDisplay").innerHTML = _
-            "SUBSCRIBE TO CONTINUE"
-
-    End If
-
-End Sub
-
-
-'========================================================
-' SUBSCRIPTION WINDOW
-'========================================================
-
-Sub UpdateSubscriptionWindow
-
-    Dim remaining
-
-
-    If subscriptionActive = True Then
-
-        If UCase(Trim(subscriptionPlan)) = "LIFETIME" Then
-
-            document.getElementById("trialNotice").innerHTML = _
-                "LIFETIME SUBSCRIPTION ACTIVE - NO EXPIRATION"
-
-
-            document.getElementById("selectedPlan").innerHTML = _
-                "CURRENT PLAN: LIFETIME - AED 3,000"
-
-
-        Else
-
-            remaining = subscriptionEnd - UnixTime()
-
-            If remaining < 0 Then remaining = 0
-
-
-            document.getElementById("trialNotice").innerHTML = _
-                "SUBSCRIPTION ACTIVE - " & _
-                subscriptionPlan & _
-                " - REMAINING: " & _
-                FormatDuration(remaining)
-
-
-            document.getElementById("selectedPlan").innerHTML = _
-                "CURRENT PLAN: " & subscriptionPlan
-
-        End If
-
-
-    Else
-
-        document.getElementById("trialNotice").innerHTML = _
-            "TRIAL VERSION - SUBSCRIBE TO CONTINUE"
-
-
-        document.getElementById("selectedPlan").innerHTML = _
-            "SELECT A PLAN BELOW"
-
-    End If
-
-End Sub
-
-
-'========================================================
-' SUBSCRIPTION TIMER
-'========================================================
-
-Sub UpdateSubscriptionTimer
-
-    CheckSubscription
-
-
-    If subscriptionActive = True Then
-
-        UpdateSubscriptionDisplay
-
-
-        If document.getElementById("subscriptionOverlay").style.display = "block" Then
-
-            UpdateSubscriptionWindow
-
-        End If
-
-    End If
-
-
-    window.setTimeout "UpdateSubscriptionTimer", 1000
-
-End Sub
-
-
-'========================================================
-' UNIX TIME
-'========================================================
-
-Function UnixTime
-
-    UnixTime = DateDiff( _
-        "s", _
-        "01/01/1970 00:00:00", _
-        Now())
-
-End Function
-
-
-'========================================================
-' FORMAT TIME
-'========================================================
-
-Function FormatDuration(totalSeconds)
-
-    Dim days
-    Dim hours
-    Dim minutes
-    Dim seconds
-    Dim result
-
-
-    totalSeconds = Int(totalSeconds)
-
-
-    If totalSeconds < 0 Then
-
-        totalSeconds = 0
-
-    End If
-
-
-    days = Int(totalSeconds / 86400)
-
-    totalSeconds = totalSeconds Mod 86400
-
-
-    hours = Int(totalSeconds / 3600)
-
-    totalSeconds = totalSeconds Mod 3600
-
-
-    minutes = Int(totalSeconds / 60)
-
-    seconds = totalSeconds Mod 60
-
-
-    result = ""
-
-
-    If days > 0 Then
-
-        result = result & days & "D "
-
-    End If
-
-
-    result = result & _
-        Right("0" & hours, 2) & ":" & _
-        Right("0" & minutes, 2) & ":" & _
-        Right("0" & seconds, 2)
-
-
-    FormatDuration = result
-
-End Function
-
-
-'========================================================
-' EXPIRED SCREEN
-'========================================================
-
-Sub ShowExpiredScreen
-
-    document.getElementById("expiredOverlay").style.display = "block"
-
-    document.getElementById("expiredPlan").innerHTML = _
-        subscriptionPlan
-
-End Sub
-
-
-Sub ExpiredSubscribe
-
-    document.getElementById("expiredOverlay").style.display = "none"
-
-    OpenSubscription
-
-End Sub
-
-
-'========================================================
 ' ABOUT
 '========================================================
 
@@ -3149,8 +2335,6 @@ Sub SetVersionDisplay
 
     document.getElementById("settingsVersion").innerHTML = _
         launcherVersion
-
-    UpdateSubscriptionDisplay
 
 End Sub
 
@@ -3281,17 +2465,38 @@ End Sub
         </div>
 
 
-        <button class="subscriptionButton"
-                onclick="OpenSubscription">
-
-            SUBSCRIPTION
-
-        </button>
-
-
         <button id="playButton"
                 class="playButton"
                 onclick="PlayGame">
+
+            PLAY GAME
+
+        </button>
+
+    </div>
+
+
+    <div class="gameCard"
+         style="margin-top: 16px;">
+
+        <div class="gameLabel">
+            UPCOMING GAME
+        </div>
+
+
+        <div class="gameName">
+            GRAND THEFT AUTO VI
+        </div>
+
+
+        <div class="gameDescription">
+            Coming soon on SJ Gaming
+        </div>
+
+
+        <button id="playButtonVI"
+                class="playButton"
+                onclick="PlayGameVI">
 
             PLAY GAME
 
@@ -3336,60 +2541,12 @@ End Sub
 
         </div>
 
-
-        <div class="statusRow">
-
-            <span class="statusName">
-                SUBSCRIPTION
-            </span>
-
-
-            <span id="subscriptionStatus">
-                CHECKING...
-            </span>
-
-        </div>
-
     </div>
 
 
     <!-- INFO -->
 
     <div class="infoContainer">
-
-        <div class="infoCard">
-
-            <div class="infoTitle">
-                PLAN
-            </div>
-
-
-            <div id="subscriptionPlanDisplay"
-                 class="infoValue">
-
-                TRIAL VERSION
-
-            </div>
-
-        </div>
-
-
-        <div class="infoCard">
-
-            <div class="infoTitle">
-                REMAINING TIME
-            </div>
-
-
-            <div id="subscriptionTimeDisplay"
-                 class="infoValue">
-
-                SUBSCRIBE TO CONTINUE
-
-            </div>
-
-        </div>
-
 
         <div class="infoCard">
 
@@ -3411,7 +2568,41 @@ End Sub
 
         JAIDEN GAMING DASHBOARD -
         DEVELOPED BY SJ GAMING -
-        VERSION <span id="footerVersion">6.3</span>
+        VERSION <span id="footerVersion">6.9</span>
+
+    </div>
+
+</div>
+
+
+<!-- COMING SOON -->
+
+<div id="comingSoonOverlay"
+     class="overlay">
+
+    <div class="comingSoonBox">
+
+        <div class="comingSoonBrand">
+            JAIDEN GAMING
+        </div>
+
+
+        <div class="comingSoonTitle">
+            COMING SOON
+        </div>
+
+
+        <div class="comingSoonText">
+            Grand Theft Auto VI is coming soon.
+        </div>
+
+
+        <button class="comingSoonOkButton"
+                onclick="CloseComingSoon">
+
+            OK
+
+        </button>
 
     </div>
 
@@ -3808,7 +2999,7 @@ End Sub
             <span id="settingsVersion"
                   class="settingValue">
 
-                6.3
+                6.9
 
             </span>
 
@@ -3825,251 +3016,6 @@ End Sub
     </div>
 
 </div>
-
-
-<!-- SUBSCRIPTION -->
-
-<div id="subscriptionOverlay"
-     class="overlay">
-
-    <div class="subscriptionBox">
-
-        <div class="subscriptionBrand">
-            JAIDEN GAMING
-        </div>
-
-
-        <div class="subscriptionTitle">
-            SUBSCRIPTION CENTER
-        </div>
-
-
-        <div id="trialNotice"
-             class="trialNotice">
-
-            TRIAL VERSION - SUBSCRIBE TO CONTINUE
-
-        </div>
-
-
-        <button class="plan"
-                onclick="SelectOneMinute">
-
-            <span class="planName">
-                1 MINUTE
-            </span>
-
-            <span class="planPrice">
-                AED 1
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectOneDay">
-
-            <span class="planName">
-                1 HOUR
-            </span>
-
-            <span class="planPrice">
-                AED 30
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectThreeDays">
-
-            <span class="planName">
-                3 HOURS
-            </span>
-
-            <span class="planPrice">
-                AED 50
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectSevenDays">
-
-            <span class="planName">
-                7 DAYS
-            </span>
-
-            <span class="planPrice">
-                AED 70
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectOneMonth">
-
-            <span class="planName">
-                1 MONTH
-            </span>
-
-            <span class="planPrice">
-                AED 100
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectSixMonths">
-
-            <span class="planName">
-                6 MONTHS
-            </span>
-
-            <span class="planPrice">
-                AED 500
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectOneYear">
-
-            <span class="planName">
-                1 YEAR
-            </span>
-
-            <span class="planPrice">
-                AED 1,000
-            </span>
-
-        </button>
-
-
-        <button class="plan"
-                onclick="SelectLifetime">
-
-            <span class="planName">
-                LIFETIME
-            </span>
-
-            <span class="planPrice">
-                AED 3,000
-            </span>
-
-        </button>
-
-
-        <div class="codeArea">
-
-            <div class="codeTitle">
-                ENTER 10-DIGIT ACTIVATION CODE
-            </div>
-
-
-            <input
-                id="activationCode"
-                class="codeInput"
-                type="text"
-                maxlength="10"
-                autocomplete="off"
-                spellcheck="false">
-
-
-            <div id="selectedPlan"
-                 class="selectedPlan">
-
-                SELECT A PLAN BELOW
-
-            </div>
-
-
-            <div id="codeError"
-                 class="codeError">
-
-                INVALID ACTIVATION CODE
-
-            </div>
-
-
-            <button class="activateButton"
-                    onclick="ActivateSubscription">
-
-                ACTIVATE SUBSCRIPTION
-
-            </button>
-
-        </div>
-
-
-        <button class="subscriptionClose"
-                onclick="CloseSubscription">
-
-            CLOSE
-
-        </button>
-
-    </div>
-
-</div>
-
-
-<!-- EXPIRED -->
-
-<div id="expiredOverlay"
-     class="overlay">
-
-    <div class="expiredBox">
-
-        <div class="updateBrand">
-            JAIDEN GAMING
-        </div>
-
-
-        <div class="expiredTitle">
-            SUBSCRIPTION EXPIRED
-        </div>
-
-
-        <div class="expiredText">
-
-            Your subscription has expired.
-
-            <br>
-
-            Plan:
-            <span id="expiredPlan">
-                SUBSCRIPTION
-            </span>
-
-            <br><br>
-
-            Subscribe to continue using JAIDEN GAMING.
-
-        </div>
-
-
-        <button class="expiredButton"
-                onclick="ExpiredSubscribe">
-
-            SUBSCRIBE TO CONTINUE
-
-        </button>
-
-    </div>
-
-</div>
-
-
-<script language="VBScript">
-
-window.setTimeout "UpdateSubscriptionTimer", 1000
-
-</script>
 
 
 </body>
