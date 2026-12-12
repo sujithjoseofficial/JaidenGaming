@@ -1,5 +1,8 @@
+<!DOCTYPE html>
 <html>
 <head>
+<meta http-equiv="x-ua-compatible" content="IE=10">
+<meta http-equiv="Content-Script-Type" content="text/vbscript">
 
 <title>JAIDEN GAMING</title>
 
@@ -11,7 +14,7 @@
     SHOWINTASKBAR="yes"
     SINGLEINSTANCE="yes"
     SYSMENU="yes"
-    SCROLL="yes"
+    SCROLL="no"
     WINDOWSTATE="normal"
     MINIMIZEBUTTON="yes"
     MAXIMIZEBUTTON="yes"
@@ -19,20 +22,90 @@
 
 <style type="text/css">
 
+* {
+    box-sizing: border-box;
+}
+
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     height: 100%;
-    background: #070a09;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    background: linear-gradient(160deg, #071510 0%, #050a09 48%, #071112 100%);
+    color: #e8f5ee;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     overflow: hidden;
+    scrollbar-base-color: #0b1410;
+    scrollbar-track-color: #060a08;
+    scrollbar-face-color: #163024;
+    scrollbar-shadow-color: #060a08;
+    scrollbar-highlight-color: #1e4231;
+    scrollbar-arrow-color: #00ff88;
 }
 
-- {
-    box-sizing: border-box;
+/* ========================================================
+   FALLING SNOW LAYER (BEHIND CONTENT - NEVER BLOCKS CLICKS)
+   ======================================================== */
+
+.snowWrapper {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    right: 0;
+    bottom: 0;
+    overflow: hidden;
+    z-index: 1;
 }
+
+.flake {
+    position: absolute;
+    top: -30px;
+    color: #e6fbff;
+    text-shadow: 0 0 8px rgba(210, 248, 255, 0.85);
+    user-select: none;
+    cursor: default;
+}
+
+.snowDot {
+    position: absolute;
+    top: -20px;
+    border-radius: 50%;
+    background: #eefcff;
+    box-shadow: 0 0 8px rgba(220, 250, 255, 0.9);
+}
+
+.f1  { left: 3%;  font-size: 13px; opacity: 0.70; animation: snowFallA 11s linear infinite; animation-delay: -1s; }
+.f2  { left: 8%;  width: 4px; height: 4px; opacity: 0.55; animation: snowFallB 15s linear infinite; animation-delay: -6s; }
+.f3  { left: 13%; font-size: 10px; opacity: 0.50; animation: snowFallC 13s linear infinite; animation-delay: -3s; }
+.f4  { left: 18%; width: 6px; height: 6px; opacity: 0.75; animation: snowFallA 10s linear infinite; animation-delay: -8s; }
+.f5  { left: 23%; font-size: 15px; opacity: 0.65; animation: snowFallB 14s linear infinite; animation-delay: -2s; }
+.f6  { left: 28%; width: 3px; height: 3px; opacity: 0.45; animation: snowFallC 17s linear infinite; animation-delay: -11s; }
+.f7  { left: 33%; font-size: 12px; opacity: 0.60; animation: snowFallA 12s linear infinite; animation-delay: -5s; }
+.f8  { left: 38%; width: 5px; height: 5px; opacity: 0.80; animation: snowFallB 9.5s linear infinite; animation-delay: -4s; }
+.f9  { left: 43%; font-size: 11px; opacity: 0.50; animation: snowFallC 16s linear infinite; animation-delay: -9s; }
+.f10 { left: 48%; width: 4px; height: 4px; opacity: 0.65; animation: snowFallA 13s linear infinite; animation-delay: -1.5s; }
+.f11 { left: 53%; font-size: 16px; opacity: 0.70; animation: snowFallB 11.5s linear infinite; animation-delay: -7s; }
+.f12 { left: 58%; width: 5px; height: 5px; opacity: 0.55; animation: snowFallC 14.5s linear infinite; animation-delay: -3.5s; }
+.f13 { left: 63%; font-size: 10px; opacity: 0.48; animation: snowFallA 16.5s linear infinite; animation-delay: -12s; }
+.f14 { left: 68%; width: 6px; height: 6px; opacity: 0.80; animation: snowFallB 10.5s linear infinite; animation-delay: -2.5s; }
+.f15 { left: 73%; font-size: 14px; opacity: 0.65; animation: snowFallC 12.5s linear infinite; animation-delay: -8.5s; }
+.f16 { left: 78%; width: 4px; height: 4px; opacity: 0.52; animation: snowFallA 15.5s linear infinite; animation-delay: -4.5s; }
+.f17 { left: 83%; font-size: 12px; opacity: 0.62; animation: snowFallB 11.8s linear infinite; animation-delay: -6.5s; }
+.f18 { left: 88%; width: 5px; height: 5px; opacity: 0.72; animation: snowFallC 10.2s linear infinite; animation-delay: -0.5s; }
+.f19 { left: 93%; font-size: 15px; opacity: 0.68; animation: snowFallA 13.5s linear infinite; animation-delay: -9.5s; }
+.f20 { left: 97%; width: 4px; height: 4px; opacity: 0.50; animation: snowFallB 16s linear infinite; animation-delay: -5.5s; }
+.f21 { left: 6%;  width: 5px; height: 5px; opacity: 0.60; animation: snowFallC 12.2s linear infinite; animation-delay: -10s; }
+.f22 { left: 21%; width: 3px; height: 3px; opacity: 0.45; animation: snowFallA 18s linear infinite; animation-delay: -7.5s; }
+.f23 { left: 36%; font-size: 14px; opacity: 0.58; animation: snowFallC 13.8s linear infinite; animation-delay: -1.8s; }
+.f24 { left: 51%; width: 4px; height: 4px; opacity: 0.62; animation: snowFallA 14.2s linear infinite; animation-delay: -6.2s; }
+.f25 { left: 66%; font-size: 13px; opacity: 0.55; animation: snowFallB 12.8s linear infinite; animation-delay: -11.2s; }
+.f26 { left: 81%; width: 6px; height: 6px; opacity: 0.74; animation: snowFallC 9.8s linear infinite; animation-delay: -3.2s; }
+.f27 { left: 91%; width: 3px; height: 3px; opacity: 0.48; animation: snowFallA 17.2s linear infinite; animation-delay: -13s; }
+.f28 { left: 15%; font-size: 11px; opacity: 0.52; animation: snowFallB 14.8s linear infinite; animation-delay: -12.5s; }
+
+/* ========================================================
+   TOP BAR + CHRISTMAS STRING LIGHTS
+   ======================================================== */
 
 .topbar {
     position: absolute;
@@ -40,279 +113,671 @@ html, body {
     right: 0;
     top: 0;
     height: 70px;
-    background: #0c110f;
-    border-bottom: 1px solid #203128;
+    background: linear-gradient(180deg, #0d1914 0%, #08100d 100%);
+    border-bottom: 1px solid #1b3b2c;
+    box-shadow: 0 4px 22px rgba(0, 0, 0, 0.60);
+    z-index: 25;
+}
+
+.topbarGlow {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #ff3b5c 0%, #ffd166 25%, #00ff88 55%, #4ce2ff 85%, transparent 100%);
+}
+
+.xmasLights {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 69px;
+    height: 16px;
+    z-index: 24;
+    overflow: hidden;
+    white-space: nowrap;
+    text-align: center;
+}
+
+.lightBulb {
+    display: inline-block;
+    width: 7px;
+    height: 10px;
+    margin: 0 22px;
+    border-radius: 50% 50% 60% 60%;
+    vertical-align: top;
+}
+
+.bulbGreen {
+    background: #00ff88;
+    box-shadow: 0 2px 12px #00ff88;
+    animation: twinkleA 2.2s infinite ease-in-out;
+}
+
+.bulbRed {
+    background: #ff3b5c;
+    box-shadow: 0 2px 12px #ff3b5c;
+    animation: twinkleB 2.5s infinite ease-in-out;
+}
+
+.bulbGold {
+    background: #ffd166;
+    box-shadow: 0 2px 12px #ffd166;
+    animation: twinkleA 1.9s infinite ease-in-out;
+}
+
+.bulbIce {
+    background: #5ce1ff;
+    box-shadow: 0 2px 12px #5ce1ff;
+    animation: twinkleB 2.8s infinite ease-in-out;
+}
+
+.brandWrap {
+    position: absolute;
+    left: 24px;
+    top: 15px;
+    height: 40px;
+}
+
+.brandMark {
+    display: inline-block;
+    width: 38px;
+    height: 38px;
+    line-height: 36px;
+    text-align: center;
+    background: linear-gradient(135deg, #00ff88 0%, #00a859 100%);
+    color: #04100a;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    border-radius: 8px;
+    box-shadow: 0 0 16px rgba(0, 255, 136, 0.35);
+    vertical-align: middle;
+    margin-right: 12px;
 }
 
 .brand {
-    position: absolute;
-    left: 25px;
-    top: 12px;
+    display: inline-block;
     color: #00ff88;
-    font-size: 25px;
-    font-weight: bold;
+    font-size: 22px;
+    font-weight: 800;
     letter-spacing: 3px;
+    text-shadow: 0 0 14px rgba(0, 255, 136, 0.35);
+    vertical-align: middle;
 }
 
 .brandSub {
-    color: white;
-    font-size: 16px;
-    letter-spacing: 2px;
-    margin-left: 8px;
+    color: #ffffff;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    margin-left: 6px;
+    text-shadow: none;
     vertical-align: middle;
+}
+
+.brandBadge {
+    display: inline-block;
+    margin-left: 12px;
+    padding: 3px 9px;
+    background: rgba(0, 255, 136, 0.10);
+    border: 1px solid rgba(0, 255, 136, 0.35);
+    border-radius: 12px;
+    color: #00ff88;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    vertical-align: middle;
+}
+
+.xmasBadge {
+    display: inline-block;
+    margin-left: 6px;
+    padding: 3px 10px;
+    background: rgba(255, 59, 92, 0.14);
+    border: 1px solid rgba(255, 209, 102, 0.45);
+    border-radius: 12px;
+    color: #ffd166;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    vertical-align: middle;
+    box-shadow: 0 0 10px rgba(255, 59, 92, 0.18);
 }
 
 .userArea {
     position: absolute;
-    right: 25px;
-    top: 15px;
-    text-align: right;
+    right: 24px;
+    top: 14px;
+    padding: 6px 14px 6px 12px;
+    background: #0b1511;
+    border: 1px solid #1d3e2f;
+    border-radius: 22px;
+}
+
+.userAvatar {
+    display: inline-block;
+    width: 28px;
+    height: 28px;
+    line-height: 26px;
+    text-align: center;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #133524 0%, #0c2117 100%);
+    border: 1px solid #00ff88;
+    color: #00ff88;
+    font-size: 12px;
+    font-weight: 700;
+    vertical-align: middle;
+    margin-right: 10px;
+}
+
+.userMeta {
+    display: inline-block;
+    vertical-align: middle;
+    text-align: left;
 }
 
 .userName {
-    color: white;
-    font-size: 14px;
-    font-weight: bold;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    line-height: 1.2;
 }
 
 .online {
     color: #00ff88;
-    font-size: 10px;
-    margin-top: 5px;
-    letter-spacing: 1px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    margin-top: 2px;
 }
+
+.onlineDot {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #00ff88;
+    box-shadow: 0 0 8px #00ff88;
+    margin-right: 5px;
+    vertical-align: middle;
+    animation: pulseLive 1.8s infinite;
+}
+
+/* ========================================================
+   SIDEBAR
+   ======================================================== */
 
 .sidebar {
     position: absolute;
     left: 0;
     top: 70px;
     bottom: 0;
-    width: 205px;
-    background: #0a0e0c;
-    border-right: 1px solid #1b2b23;
-    padding-top: 20px;
+    width: 225px;
+    background: linear-gradient(180deg, rgba(9, 17, 13, 0.84) 0%, rgba(6, 12, 10, 0.88) 100%);
+    border-right: 1px solid #183427;
+    padding: 26px 16px 20px 16px;
+    z-index: 10;
 }
 
 .menuHeader {
-    color: #555555;
+    color: #557867;
     font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    height: 16px;
-    line-height: 16px;
-    margin-left: 20px;
-    margin-bottom: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    margin: 0 0 10px 10px;
 }
 
 .menuButton {
     display: block;
-    width: 165px;
-    height: 42px;
-    margin: 6px auto;
+    width: 100%;
+    height: 44px;
+    margin: 6px 0;
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 5px;
-    color: #999999;
+    border-left: 3px solid transparent;
+    border-radius: 7px;
+    color: #92aba0;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 600;
+    letter-spacing: 1px;
     text-align: left;
     padding-left: 16px;
     cursor: pointer;
+    transition: all 0.18s ease;
 }
 
 .menuButton:hover {
-    background: #112019;
-    border-color: #20553b;
-    color: #00ff88;
+    background: rgba(0, 255, 136, 0.09);
+    border-color: rgba(190, 245, 255, 0.22);
+    border-left-color: #00ff88;
+    color: #ffffff;
+    padding-left: 20px;
 }
 
 .menuActive {
-    background: #10251a;
-    border-color: #17623e;
+    background: linear-gradient(90deg, rgba(0, 255, 136, 0.20) 0%, rgba(0, 255, 136, 0.05) 100%);
+    border: 1px solid rgba(0, 255, 136, 0.30);
+    border-left: 3px solid #00ff88;
     color: #00ff88;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30);
+}
+
+.menuActive:hover {
+    color: #00ff88;
+    padding-left: 16px;
 }
 
 .menuLine {
     height: 1px;
-    background: #17211c;
-    width: 165px;
-    margin: 18px auto;
+    background: linear-gradient(90deg, transparent 0%, #1d3c2d 50%, transparent 100%);
+    width: 100%;
+    margin: 20px 0;
 }
 
 .exitButton {
     display: block;
-    width: 165px;
-    height: 42px;
-    margin: 6px auto;
-    background: #241010;
-    border: 1px solid #512222;
-    border-radius: 5px;
-    color: #ff5555;
+    width: 100%;
+    height: 44px;
+    margin: 12px 0 0 0;
+    background: linear-gradient(90deg, rgba(255, 59, 92, 0.18) 0%, rgba(255, 59, 92, 0.06) 100%);
+    border: 1px solid rgba(255, 71, 87, 0.38);
+    border-left: 3px solid #ff3b5c;
+    border-radius: 7px;
+    color: #ff7589;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 1px;
     text-align: left;
     padding-left: 16px;
     cursor: pointer;
+    transition: all 0.18s ease;
 }
 
 .exitButton:hover {
-    background: #401414;
-    border-color: #8b3030;
+    background: rgba(255, 59, 92, 0.28);
+    border-color: #ff3b5c;
+    color: #ffffff;
 }
+
+.sidebarFooter {
+    position: absolute;
+    left: 16px;
+    right: 16px;
+    bottom: 18px;
+    padding: 12px 14px;
+    background: linear-gradient(135deg, rgba(14, 28, 22, 0.90) 0%, rgba(16, 15, 18, 0.88) 100%);
+    border: 1px solid #1e3f30;
+    border-top: 1px solid rgba(220, 248, 255, 0.28);
+    border-radius: 8px;
+}
+
+.sidebarFooterLabel {
+    color: #ffd166;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.sidebarFooterValue {
+    color: #00ff88;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    margin-top: 4px;
+}
+
+.sidebarFooterSub {
+    color: #82a395;
+    font-size: 9px;
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+/* ========================================================
+   MAIN CONTENT (TRANSPARENT SO SNOW FALLS ACROSS THE SCREEN)
+   ======================================================== */
 
 .content {
     position: absolute;
-    left: 205px;
+    left: 225px;
     right: 0;
     top: 70px;
     bottom: 0;
-    padding: 28px;
+    padding: 32px 34px 20px 34px;
     overflow-y: auto;
+    background: transparent;
+    z-index: 10;
+}
+
+.headerRow {
+    width: 100%;
+    margin-bottom: 22px;
 }
 
 .smallTitle {
-    color: #666666;
+    color: #638b79;
     font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 7px;
+    font-weight: 700;
+    letter-spacing: 2.5px;
+    margin-bottom: 6px;
 }
 
 .mainTitle {
-    color: white;
-    font-size: 27px;
-    font-weight: bold;
-    margin-bottom: 24px;
+    color: #ffffff;
+    font-size: 28px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    line-height: 1.15;
+    text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
 }
 
 .mainTitle span {
     color: #00ff88;
+    text-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
 }
+
+.mainSub {
+    color: #87a699;
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+/* ========================================================
+   GAME CARDS (FROSTED WINTER EMERALD GLASS)
+   ======================================================== */
 
 .gameCard {
     position: relative;
-    width: 96%;
-    height: 205px;
-    background: #0d1411;
-    border: 1px solid #1e3529;
-    border-radius: 8px;
-    padding: 25px;
+    width: 100%;
+    min-height: 176px;
+    background: linear-gradient(135deg, rgba(14, 30, 22, 0.84) 0%, rgba(9, 19, 15, 0.88) 60%, rgba(13, 27, 22, 0.84) 100%);
+    border: 1px solid #1f4432;
+    border-top: 2px solid rgba(220, 248, 255, 0.32);
+    border-left: 4px solid #00ff88;
+    border-radius: 12px;
+    padding: 24px 260px 24px 28px;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.48), inset 0 1px 14px rgba(220, 248, 255, 0.05);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
-.gameLabel {
+.gameCard:hover {
+    border-color: #2b6649;
+    border-top-color: rgba(235, 252, 255, 0.48);
+    border-left-color: #00ff88;
+    box-shadow: 0 12px 32px rgba(0, 255, 136, 0.14);
+}
+
+.gameCardUpcoming {
+    margin-top: 16px;
+    background: linear-gradient(135deg, rgba(12, 26, 28, 0.84) 0%, rgba(8, 17, 18, 0.88) 60%, rgba(12, 25, 29, 0.84) 100%);
+    border: 1px solid #1e4044;
+    border-top: 2px solid rgba(210, 246, 255, 0.34);
+    border-left: 4px solid #4ce2ff;
+}
+
+.gameCardUpcoming:hover {
+    border-color: #2e666e;
+    border-top-color: rgba(225, 250, 255, 0.50);
+    border-left-color: #4ce2ff;
+    box-shadow: 0 12px 32px rgba(76, 226, 255, 0.14);
+}
+
+.gameBadge {
+    display: inline-block;
+    padding: 4px 10px;
+    background: rgba(0, 255, 136, 0.14);
+    border: 1px solid rgba(0, 255, 136, 0.40);
+    border-radius: 20px;
     color: #00ff88;
-    font-size: 10px;
+    font-size: 9px;
+    font-weight: 700;
     letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
+.gameBadgeUpcoming {
+    background: rgba(76, 226, 255, 0.12);
+    border-color: rgba(76, 226, 255, 0.40);
+    color: #6ce8ff;
+}
+
 .gameName {
-    color: white;
-    font-size: 25px;
-    font-weight: bold;
+    color: #ffffff;
+    font-size: 26px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
 }
 
 .gameDescription {
-    color: #777777;
-    font-size: 12px;
-    margin-top: 8px;
+    color: #8ea99c;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.gameTags {
+    margin-top: 14px;
+}
+
+.gameTag {
+    display: inline-block;
+    padding: 3px 9px;
+    margin-right: 6px;
+    background: rgba(220, 248, 255, 0.05);
+    border: 1px solid #213d30;
+    border-radius: 4px;
+    color: #8eb3a2;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.gameTagFestive {
+    background: rgba(255, 59, 92, 0.12);
+    border-color: rgba(255, 209, 102, 0.35);
+    color: #ffd166;
 }
 
 .playButton {
     position: absolute;
-    right: 25px;
-    top: 83px;
-    width: 210px;
-    height: 60px;
-    background: #00c853;
-    border: none;
-    border-radius: 7px;
-    color: white;
-    font-size: 17px;
-    font-weight: bold;
+    right: 26px;
+    top: 50%;
+    margin-top: -28px;
+    width: 205px;
+    height: 56px;
+    background: linear-gradient(135deg, #00e676 0%, #00b254 100%);
+    border: 1px solid #6bffb8;
+    border-radius: 9px;
+    color: #04120a;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: 2px;
     cursor: pointer;
+    box-shadow: 0 6px 22px rgba(0, 230, 118, 0.32);
+    transition: all 0.18s ease;
 }
 
 .playButton:hover {
-    background: #00e866;
+    background: linear-gradient(135deg, #33ff99 0%, #00d163 100%);
+    box-shadow: 0 8px 28px rgba(0, 255, 136, 0.48);
+}
+
+.playButton:disabled {
+    background: #173325;
+    border-color: #214533;
+    color: #6c8a7b;
+    box-shadow: none;
+    cursor: default;
+}
+
+.playButtonUpcoming {
+    background: linear-gradient(135deg, rgba(16, 44, 50, 0.92) 0%, rgba(11, 30, 36, 0.94) 100%);
+    border: 1px solid #4ce2ff;
+    color: #7aeaff;
+    box-shadow: 0 6px 20px rgba(76, 226, 255, 0.20);
+}
+
+.playButtonUpcoming:hover {
+    background: linear-gradient(135deg, #4ce2ff 0%, #00a8cc 100%);
+    color: #041014;
+    box-shadow: 0 8px 26px rgba(76, 226, 255, 0.40);
+}
+
+/* ========================================================
+   BOTTOM STATUS & INFO GRID
+   ======================================================== */
+
+.bottomGrid {
+    display: table;
+    width: 100%;
+    table-layout: fixed;
+    margin-top: 20px;
+}
+
+.bottomColLeft {
+    display: table-cell;
+    width: 66%;
+    vertical-align: top;
+    padding-right: 16px;
+}
+
+.bottomColRight {
+    display: table-cell;
+    width: 34%;
+    vertical-align: top;
 }
 
 .statusPanel {
-    width: 96%;
-    height: 165px;
-    margin-top: 20px;
-    background: #0a0f0c;
-    border: 1px solid #19291f;
-    border-radius: 7px;
+    width: 100%;
+    background: linear-gradient(180deg, rgba(12, 24, 19, 0.86) 0%, rgba(8, 16, 13, 0.88) 100%);
+    border: 1px solid #1b382a;
+    border-top: 2px solid rgba(220, 248, 255, 0.24);
+    border-radius: 10px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
 }
 
 .statusHeader {
-    height: 42px;
-    padding: 15px 18px;
-    color: #666666;
+    padding: 13px 20px;
+    color: #6b917f;
     font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 2px;
-    border-bottom: 1px solid #162019;
+    font-weight: 700;
+    letter-spacing: 2.2px;
+    border-bottom: 1px solid #162e23;
 }
 
 .statusRow {
-    height: 38px;
-    padding: 11px 18px;
-    font-size: 11px;
+    display: table;
+    width: 100%;
+    padding: 12px 20px;
+    border-bottom: 1px solid #12231b;
+}
+
+.statusRowLast {
+    border-bottom: none;
 }
 
 .statusName {
-    display: inline-block;
-    width: 220px;
-    color: #aaaaaa;
+    display: table-cell;
+    color: #c2d9ce;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    vertical-align: middle;
+}
+
+.statusValueCell {
+    display: table-cell;
+    text-align: right;
+    vertical-align: middle;
 }
 
 .ready {
+    display: inline-block;
+    padding: 3px 11px;
+    background: rgba(0, 255, 136, 0.14);
+    border: 1px solid rgba(0, 255, 136, 0.42);
+    border-radius: 14px;
     color: #00ff88;
-    font-weight: bold;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .error {
-    color: #ff4444;
-    font-weight: bold;
-}
-
-.infoContainer {
-    width: 96%;
-    margin-top: 20px;
+    display: inline-block;
+    padding: 3px 11px;
+    background: rgba(255, 59, 92, 0.16);
+    border: 1px solid rgba(255, 71, 87, 0.48);
+    border-radius: 14px;
+    color: #ff6679;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
 }
 
 .infoCard {
-    display: inline-block;
-    width: 30%;
-    height: 75px;
-    margin-right: 2%;
-    background: #0d1310;
-    border: 1px solid #19281f;
-    border-radius: 6px;
-    padding: 14px;
+    width: 100%;
+    height: 100%;
+    min-height: 128px;
+    background: linear-gradient(135deg, rgba(13, 26, 21, 0.86) 0%, rgba(8, 16, 13, 0.88) 100%);
+    border: 1px solid #1b382a;
+    border-top: 2px solid rgba(220, 248, 255, 0.24);
+    border-radius: 10px;
+    padding: 20px 22px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.40);
 }
 
 .infoTitle {
-    color: #555555;
-    font-size: 9px;
-    letter-spacing: 1px;
+    color: #6b917f;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
 }
 
 .infoValue {
     color: #00ff88;
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 8px;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    margin-top: 10px;
+    text-shadow: 0 0 12px rgba(0, 255, 136, 0.25);
 }
+
+.infoSub {
+    color: #7c9b8d;
+    font-size: 11px;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* ========================================================
+   FOOTER
+   ======================================================== */
 
 .footer {
     margin-top: 22px;
-    padding-bottom: 15px;
-    color: #3f4944;
-    font-size: 9px;
-    letter-spacing: 1px;
+    padding-top: 14px;
+    padding-bottom: 8px;
+    border-top: 1px solid rgba(28, 60, 45, 0.80);
+    color: #5d7d6e;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
 }
+
+.footerSnow {
+    color: #ffd166;
+    margin-left: 8px;
+}
+
+/* ========================================================
+   OVERLAYS & MODALS
+   ======================================================== */
 
 .overlay {
     display: none;
@@ -321,86 +786,120 @@ html, body {
     top: 0;
     width: 100%;
     height: 100%;
-    background: #070a09;
+    background: rgba(4, 10, 8, 0.88);
     z-index: 1000;
 }
 
 .updateBox {
     position: absolute;
-    width: 470px;
+    width: 480px;
     left: 50%;
     top: 50%;
-    margin-left: -235px;
-    margin-top: -190px;
-    padding: 42px 35px;
+    margin-left: -240px;
+    margin-top: -200px;
+    padding: 40px 36px;
     text-align: center;
-    background: #0c1310;
+    background: linear-gradient(180deg, #0f1e17 0%, #09120e 100%);
     border: 1px solid #00ff88;
-    border-radius: 8px;
+    border-top: 3px solid #ffd166;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75), 0 0 30px rgba(0, 255, 136, 0.16);
 }
 
 .updateBrand {
     color: #00ff88;
     font-size: 10px;
+    font-weight: 700;
     letter-spacing: 4px;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
 }
 
 .updateTitle {
-    color: white;
+    color: #ffffff;
     font-size: 24px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 1px;
     margin-bottom: 12px;
 }
 
 .updateText {
-    color: #888888;
+    color: #93b0a2;
     font-size: 13px;
-    margin-bottom: 25px;
+    line-height: 1.6;
+    margin-bottom: 22px;
 }
 
 .updateAnimation {
     width: 190px;
     height: 35px;
-    margin: 0 auto 15px auto;
+    margin: 0 auto 14px auto;
 }
 
 .updateAnimation span {
     display: inline-block;
     width: 10px;
     height: 10px;
-    margin: 12px 5px 0 5px;
+    margin: 12px 6px 0 6px;
     background: #00ff88;
     border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.75);
+    animation: pulseDot 1.2s infinite ease-in-out;
+}
+
+.updateAnimation span:nth-child(2) {
+    background: #ffd166;
+    box-shadow: 0 0 10px rgba(255, 209, 102, 0.75);
+    animation-delay: 0.2s;
+}
+
+.updateAnimation span:nth-child(3) {
+    background: #ff3b5c;
+    box-shadow: 0 0 10px rgba(255, 59, 92, 0.75);
+    animation-delay: 0.4s;
+}
+
+.updateAnimation span:nth-child(4) {
+    background: #5ce1ff;
+    box-shadow: 0 0 10px rgba(92, 225, 255, 0.75);
+    animation-delay: 0.6s;
 }
 
 .updateButton {
-    width: 175px;
-    height: 42px;
+    width: 180px;
+    height: 44px;
     margin: 6px;
-    border-radius: 5px;
-    color: white;
-    font-weight: bold;
+    border-radius: 7px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
     cursor: pointer;
+    transition: all 0.18s ease;
 }
 
 .updateNow {
-    background: #00c853;
-    border: none;
+    background: linear-gradient(135deg, #00e676 0%, #00b254 100%);
+    border: 1px solid #38ff9c;
+    color: #04120a;
+    box-shadow: 0 4px 16px rgba(0, 230, 118, 0.28);
 }
 
 .updateNow:hover {
-    background: #00e866;
+    background: linear-gradient(135deg, #2bff95 0%, #00d163 100%);
 }
 
 .updateLater {
-    background: #242b27;
-    border: 1px solid #34443a;
+    background: #14211a;
+    border: 1px solid #264234;
+    color: #a9bfb3;
 }
 
 .updateLater:hover {
-    background: #303b34;
+    background: #1c2e24;
+    color: #ffffff;
 }
+
+/* COMING SOON MODAL */
 
 .comingSoonBox {
     position: absolute;
@@ -408,95 +907,105 @@ html, body {
     left: 50%;
     top: 50%;
     margin-left: -220px;
-    margin-top: -135px;
-    padding: 38px 35px;
+    margin-top: -145px;
+    padding: 38px 34px;
     text-align: center;
-    background: #0c1310;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
-    box-shadow: 0 0 35px #003d20;
+    background: linear-gradient(180deg, #0f1e20 0%, #091213 100%);
+    border: 1px solid #4ce2ff;
+    border-top: 3px solid #e6fbff;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.75), 0 0 32px rgba(76, 226, 255, 0.18);
 }
 
 .comingSoonBrand {
-    color: #00ff88;
+    color: #6ce8ff;
     font-size: 10px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 4px;
-    margin-bottom: 16px;
+    margin-bottom: 14px;
 }
 
 .comingSoonTitle {
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
+    color: #ffffff;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
     margin-bottom: 10px;
 }
 
 .comingSoonText {
-    color: #888888;
+    color: #93b5b8;
     font-size: 13px;
-    margin-bottom: 24px;
+    margin-bottom: 26px;
 }
 
 .comingSoonOkButton {
-    width: 160px;
-    height: 42px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
+    width: 170px;
+    height: 44px;
+    background: linear-gradient(135deg, #00e676 0%, #00b254 100%);
+    border: 1px solid #38ff9c;
+    border-radius: 7px;
+    color: #04120a;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 2px;
     cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 230, 118, 0.28);
+    transition: all 0.18s ease;
 }
 
 .comingSoonOkButton:hover {
-    background: #00e866;
+    background: linear-gradient(135deg, #2bff95 0%, #00d163 100%);
 }
+
+/* LOGIN MODAL */
 
 .loginBox {
     position: absolute;
-    width: 520px;
+    width: 500px;
     left: 50%;
     top: 50%;
-    margin-left: -260px;
+    margin-left: -250px;
     margin-top: -235px;
-    padding: 35px 45px;
-    background: #101512;
+    padding: 36px 42px;
+    background: linear-gradient(180deg, #0f1e17 0%, #09120e 100%);
     border: 1px solid #00ff88;
-    border-radius: 8px;
-    box-shadow: 0 0 35px #003d20;
+    border-top: 3px solid #ffd166;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.80), 0 0 35px rgba(0, 255, 136, 0.15);
 }
 
 .loginBrand {
     color: #00ff88;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 3px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 3.5px;
     text-align: center;
-    margin-bottom: 14px;
+    margin-bottom: 12px;
 }
 
 .loginTitle {
-    color: white;
+    color: #ffffff;
     text-align: center;
     font-size: 23px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 1px;
     margin-bottom: 8px;
 }
 
 .loginDescription {
-    color: #777777;
+    color: #84a092;
     text-align: center;
     font-size: 12px;
-    margin-bottom: 27px;
+    margin-bottom: 26px;
 }
 
 .inputLabel {
-    color: #aaaaaa;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
+    color: #8fb09e;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
     margin-bottom: 8px;
     display: block;
 }
@@ -505,124 +1014,141 @@ html, body {
     display: block;
     width: 100%;
     height: 46px;
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #385043;
-    border-radius: 4px;
+    background: #060c09;
+    color: #ffffff;
+    border: 1px solid #224433;
+    border-radius: 7px;
     padding: 0 14px;
     margin: 0 0 18px 0;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 15px;
     outline: none;
 }
 
 .loginInput:focus {
-    border: 1px solid #00ff88;
+    border-color: #00ff88;
+    box-shadow: 0 0 12px rgba(0, 255, 136, 0.20);
 }
 
 .loginButton {
     display: block;
     width: 100%;
-    height: 45px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
+    height: 46px;
+    background: linear-gradient(135deg, #00e676 0%, #00b254 100%);
+    border: 1px solid #38ff9c;
+    border-radius: 7px;
+    color: #04120a;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 13px;
-    font-weight: bold;
+    font-weight: 800;
+    letter-spacing: 2px;
     cursor: pointer;
+    box-shadow: 0 4px 16px rgba(0, 230, 118, 0.25);
 }
 
 .loginButton:hover {
-    background: #00e866;
+    background: linear-gradient(135deg, #2bff95 0%, #00d163 100%);
 }
 
 .cancelButton {
     display: block;
     width: 100%;
-    height: 40px;
+    height: 42px;
     margin-top: 10px;
-    background: #1a211d;
-    border: 1px solid #29382f;
-    border-radius: 5px;
-    color: #aaaaaa;
+    background: #131f19;
+    border: 1px solid #233b2f;
+    border-radius: 7px;
+    color: #9cb5a8;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1px;
     cursor: pointer;
 }
 
 .cancelButton:hover {
-    color: white;
-    background: #222c26;
+    color: #ffffff;
+    background: #1b2c23;
 }
 
 .loginError {
     display: none;
-    color: #ff4444;
+    color: #ff5c6c;
     font-size: 11px;
     text-align: center;
     margin-top: 15px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 0.5px;
 }
+
+/* SECURITY LOCK MODAL */
 
 .lockBox {
     position: absolute;
-    width: 520px;
+    width: 500px;
     left: 50%;
     top: 50%;
-    margin-left: -260px;
+    margin-left: -250px;
     margin-top: -190px;
-    padding: 45px 35px;
+    padding: 42px 36px;
     text-align: center;
-    background: #0c1310;
-    border: 1px solid #ff3333;
-    border-radius: 8px;
+    background: linear-gradient(180deg, #1a0d10 0%, #10080a 100%);
+    border: 1px solid #ff3b5c;
+    border-top: 3px solid #ff3b5c;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.80), 0 0 32px rgba(255, 59, 92, 0.22);
 }
 
 .lockBrand {
-    color: #ff3333;
+    color: #ff5c6c;
     font-size: 10px;
-    font-weight: bold;
+    font-weight: 700;
     letter-spacing: 4px;
-    margin-bottom: 20px;
-}
-
-.lockTitle {
-    color: white;
-    font-size: 22px;
-    font-weight: bold;
     margin-bottom: 18px;
 }
 
+.lockTitle {
+    color: #ffffff;
+    font-size: 22px;
+    font-weight: 800;
+    margin-bottom: 16px;
+}
+
 .lockMessage {
-    color: #ff5555;
+    color: #ff7a86;
     font-size: 13px;
     line-height: 1.7;
-    font-weight: bold;
+    font-weight: 600;
 }
 
 .lockSub {
-    color: #777777;
+    color: #8c6b70;
     font-size: 11px;
-    margin-top: 20px;
+    margin-top: 18px;
 }
+
+/* SETTINGS MODAL */
 
 .settingsBox {
     position: absolute;
-    width: 560px;
+    width: 540px;
     left: 50%;
     top: 50%;
-    margin-left: -280px;
-    margin-top: -230px;
-    padding: 30px;
-    background: #0c1310;
+    margin-left: -270px;
+    margin-top: -225px;
+    padding: 32px;
+    background: linear-gradient(180deg, #0f1e17 0%, #09120e 100%);
     border: 1px solid #00ff88;
-    border-radius: 8px;
+    border-top: 3px solid #ffd166;
+    border-radius: 12px;
+    box-shadow: 0 18px 50px rgba(0, 0, 0, 0.80), 0 0 30px rgba(0, 255, 136, 0.14);
 }
 
 .settingsTitle {
     color: #00ff88;
-    font-size: 21px;
-    font-weight: bold;
+    font-size: 20px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
     margin-bottom: 22px;
 }
 
@@ -630,22 +1156,22 @@ html, body {
     display: table;
     width: 100%;
     height: 48px;
-    padding: 0 14px;
-    margin-bottom: 8px;
-    background: #0a0f0c;
-    border: 1px solid #19291f;
-    border-radius: 5px;
+    padding: 0 16px;
+    margin-bottom: 9px;
+    background: #080f0b;
+    border: 1px solid #183024;
+    border-radius: 7px;
 }
 
 .settingName {
     display: table-cell;
     width: 190px;
-    color: #aaaaaa;
+    color: #8da698;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
     vertical-align: middle;
     text-align: left;
-    letter-spacing: 1px;
+    letter-spacing: 1.2px;
     white-space: nowrap;
 }
 
@@ -654,58 +1180,59 @@ html, body {
     width: auto;
     color: #00ff88;
     font-size: 11px;
-    font-weight: bold;
+    font-weight: 700;
     vertical-align: middle;
-    text-align: left;
+    text-align: right;
     padding-left: 20px;
     white-space: nowrap;
 }
 
 .closeSettings {
     width: 100%;
-    height: 42px;
-    margin-top: 15px;
-    background: #1a211d;
-    border: 1px solid #29382f;
-    border-radius: 5px;
-    color: #aaaaaa;
+    height: 44px;
+    margin-top: 16px;
+    background: #14211a;
+    border: 1px solid #264234;
+    border-radius: 7px;
+    color: #b4cabe;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
     font-size: 12px;
-    font-weight: bold;
+    font-weight: 700;
+    letter-spacing: 1.2px;
     cursor: pointer;
 }
 
 .closeSettings:hover {
-    color: white;
-    background: #222c26;
+    color: #ffffff;
+    background: #1e3328;
 }
-
 
 /* WHATS NEW */
 
 .whatsNewBox {
     margin: 18px auto 20px auto;
     width: 100%;
-    padding: 17px 20px;
-    background: #09110d;
-    border: 1px solid #1d4b34;
-    border-radius: 7px;
+    padding: 16px 20px;
+    background: #070d0a;
+    border: 1px solid #1a402d;
+    border-radius: 8px;
     text-align: left;
 }
 
 .whatsNewHeader {
     color: #00ff88;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 2px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2.2px;
     margin-bottom: 12px;
     padding-bottom: 10px;
-    border-bottom: 1px solid #183024;
+    border-bottom: 1px solid #142c20;
 }
 
 .whatsNewContent {
-    color: #aaaaaa;
+    color: #a9bfb3;
     font-size: 12px;
-    line-height: 1.8;
+    line-height: 1.75;
     white-space: normal;
 }
 
@@ -715,8 +1242,95 @@ html, body {
 
 .whatsNewBullet {
     color: #00ff88;
-    font-weight: bold;
-    margin-right: 7px;
+    font-weight: 800;
+    margin-right: 8px;
+}
+
+/* ========================================================
+   KEYFRAME ANIMATIONS
+   ======================================================== */
+
+@keyframes snowFallA {
+    0% {
+        top: -5%;
+        transform: translateX(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateX(22px) rotate(180deg);
+    }
+    100% {
+        top: 105%;
+        transform: translateX(-14px) rotate(360deg);
+    }
+}
+
+@keyframes snowFallB {
+    0% {
+        top: -5%;
+        transform: translateX(0px) rotate(0deg);
+    }
+    50% {
+        transform: translateX(-24px) rotate(-180deg);
+    }
+    100% {
+        top: 105%;
+        transform: translateX(16px) rotate(-360deg);
+    }
+}
+
+@keyframes snowFallC {
+    0% {
+        top: -5%;
+        transform: translateX(0px) rotate(0deg);
+    }
+    33% {
+        transform: translateX(18px) rotate(120deg);
+    }
+    66% {
+        transform: translateX(-16px) rotate(240deg);
+    }
+    100% {
+        top: 105%;
+        transform: translateX(12px) rotate(360deg);
+    }
+}
+
+@keyframes twinkleA {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.35;
+    }
+}
+
+@keyframes twinkleB {
+    0%, 100% {
+        opacity: 0.35;
+    }
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes pulseDot {
+    0%, 80%, 100% {
+        opacity: 0.25;
+        transform: scale(0.8);
+    }
+    40% {
+        opacity: 1;
+        transform: scale(1.2);
+    }
+}
+
+@keyframes pulseLive {
+    0%, 100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.4;
+    }
 }
 
 </style>
@@ -779,7 +1393,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 ' VERSION
 '========================================================
 
-launcherVersion = "6.9"
+launcherVersion = "6.3"
 updateVersion = ""
 
 githubVersionText = ""
@@ -876,13 +1490,13 @@ settingsLocked = False
 ' WINDOW LOAD
 '========================================================
 
-Sub Window_OnLoad
+Sub InitLauncher
 
     CheckStatus
 
     SetVersionDisplay
 
-    window.setTimeout "AutoOpenUpdates", 1200
+    window.setTimeout "AutoOpenUpdates", 1200, "VBScript"
 
 End Sub
 
@@ -966,7 +1580,7 @@ Sub CheckForUpdates
     document.getElementById("updateText").innerHTML = _
         "CHECKING SJ SERVER FOR UPDATES..."
 
-    window.setTimeout "CheckGitHubUpdate", 300
+    window.setTimeout "CheckGitHubUpdate", 300, "VBScript"
 
 End Sub
 
@@ -1005,7 +1619,7 @@ Sub CheckGitHubUpdate
             "<br><br>" & _
             "Please check your internet connection."
 
-        window.setTimeout "CloseUpdateAfterCheck", 4000
+        window.setTimeout "CloseUpdateAfterCheck", 4000, "VBScript"
 
         Exit Sub
 
@@ -1022,7 +1636,7 @@ Sub CheckGitHubUpdate
         document.getElementById("updateText").innerHTML = _
             "GITHUB VERSION FILE IS EMPTY OR INVALID."
 
-        window.setTimeout "CloseUpdateAfterCheck", 4000
+        window.setTimeout "CloseUpdateAfterCheck", 4000, "VBScript"
 
         Exit Sub
 
@@ -1079,7 +1693,7 @@ Sub CheckGitHubUpdate
             "<br><br>" & _
             "Current Version: v" & launcherVersion
 
-        window.setTimeout "CloseUpdateAfterCheck", 3000
+        window.setTimeout "CloseUpdateAfterCheck", 3000, "VBScript"
 
         Exit Sub
 
@@ -1097,7 +1711,7 @@ Sub CheckGitHubUpdate
         "<br>" & _
         "GitHub: v" & remoteVersionText
 
-    window.setTimeout "CloseUpdateAfterCheck", 3000
+    window.setTimeout "CloseUpdateAfterCheck", 3000, "VBScript"
 
 End Sub
 
@@ -1543,7 +2157,7 @@ Sub UpdateNow
     document.getElementById("updateText").innerHTML = _
         "DOWNLOADING UPDATE FROM SJ SERVER..."
 
-    window.setTimeout "PerformUpdate", 300
+    window.setTimeout "PerformUpdate", 300, "VBScript"
 
 End Sub
 
@@ -1679,7 +2293,7 @@ Sub PerformUpdate
         "INSTALLING UPDATE..."
 
 
-    window.setTimeout "InstallDownloadedUpdate", 500
+    window.setTimeout "InstallDownloadedUpdate", 500, "VBScript"
 
 End Sub
 
@@ -1763,7 +2377,7 @@ Sub InstallDownloadedUpdate
         document.getElementById("updateText").innerHTML = _
             "UPDATE COMPLETED"
 
-        window.setTimeout "RestartLauncher", 2000
+        window.setTimeout "RestartLauncher", 2000, "VBScript"
 
         On Error GoTo 0
 
@@ -1795,7 +2409,7 @@ Sub UpdateInstallError(message)
         "<br><br>" & _
         HtmlEncode(message)
 
-    window.setTimeout "CloseUpdateAfterCheck", 5000
+    window.setTimeout "CloseUpdateAfterCheck", 5000, "VBScript"
 
 End Sub
 
@@ -2007,7 +2621,7 @@ Sub PlayGame
 
     shell.Run """" & gtaExe & """", 1, False
 
-    window.setTimeout "StartSJGaming", 10000
+    window.setTimeout "StartSJGaming", 10000, "VBScript"
 
 End Sub
 
@@ -2035,7 +2649,7 @@ Sub StartSJGaming
 
     shell.Run """" & rageExe & """", 1, False
 
-    window.setTimeout "LaunchComplete", 1500
+    window.setTimeout "LaunchComplete", 1500, "VBScript"
 
 End Sub
 
@@ -2045,7 +2659,7 @@ Sub LaunchComplete
     document.getElementById("loadingStatus").innerHTML = _
         "LAUNCH COMPLETE"
 
-    window.setTimeout "CloseLauncher", 1000
+    window.setTimeout "CloseLauncher", 1000, "VBScript"
 
 End Sub
 
@@ -2106,7 +2720,7 @@ Sub OpenSettings
 
     document.getElementById("loginError").style.display = "none"
 
-    window.setTimeout "FocusLogin", 100
+    window.setTimeout "FocusLogin", 100, "VBScript"
 
 End Sub
 
@@ -2336,6 +2950,9 @@ Sub SetVersionDisplay
     document.getElementById("settingsVersion").innerHTML = _
         launcherVersion
 
+    document.getElementById("topVersionBadge").innerHTML = _
+        "PRO v" & launcherVersion
+
 End Sub
 
 </script>
@@ -2343,30 +2960,97 @@ End Sub
 </head>
 
 
-<body>
+<body onload="vbscript:InitLauncher">
+
+
+<!-- FALLING SNOW BACKGROUND -->
+
+<div class="snowWrapper">
+    <span class="flake f1">&#10052;</span>
+    <span class="snowDot f2"></span>
+    <span class="flake f3">&#10053;</span>
+    <span class="snowDot f4"></span>
+    <span class="flake f5">&#10052;</span>
+    <span class="snowDot f6"></span>
+    <span class="flake f7">&#10053;</span>
+    <span class="snowDot f8"></span>
+    <span class="flake f9">&#10052;</span>
+    <span class="snowDot f10"></span>
+    <span class="flake f11">&#10053;</span>
+    <span class="snowDot f12"></span>
+    <span class="flake f13">&#10052;</span>
+    <span class="snowDot f14"></span>
+    <span class="flake f15">&#10052;</span>
+    <span class="snowDot f16"></span>
+    <span class="flake f17">&#10053;</span>
+    <span class="snowDot f18"></span>
+    <span class="flake f19">&#10052;</span>
+    <span class="snowDot f20"></span>
+    <span class="snowDot f21"></span>
+    <span class="snowDot f22"></span>
+    <span class="flake f23">&#10052;</span>
+    <span class="snowDot f24"></span>
+    <span class="flake f25">&#10053;</span>
+    <span class="snowDot f26"></span>
+    <span class="snowDot f27"></span>
+    <span class="flake f28">&#10052;</span>
+</div>
 
 
 <!-- TOP BAR -->
 
 <div class="topbar">
 
-    <div class="brand">
-        JAIDEN
+    <div class="topbarGlow"></div>
+
+    <div class="brandWrap">
+        <span class="brandMark">JG</span>
+        <span class="brand">JAIDEN</span>
         <span class="brandSub">GAMING</span>
+        <span id="topVersionBadge" class="brandBadge">PRO v6.3</span>
+        <span class="xmasBadge">&#10052; CHRISTMAS</span>
     </div>
 
     <div class="userArea">
-
-        <div class="userName">
-            JAIDEN
-        </div>
-
-        <div class="online">
-            ONLINE
-        </div>
-
+        <span class="userAvatar">J</span>
+        <span class="userMeta">
+            <div class="userName">JAIDEN</div>
+            <div class="online">
+                <span class="onlineDot"></span>ONLINE
+            </div>
+        </span>
     </div>
 
+</div>
+
+
+<!-- CHRISTMAS STRING LIGHTS -->
+
+<div class="xmasLights">
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
+    <span class="lightBulb bulbRed"></span>
+    <span class="lightBulb bulbGreen"></span>
+    <span class="lightBulb bulbGold"></span>
+    <span class="lightBulb bulbIce"></span>
 </div>
 
 
@@ -2374,62 +3058,46 @@ End Sub
 
 <div class="sidebar">
 
-    <div class="menuHeader">
-        NAVIGATION
-    </div>
-
+    <div class="menuHeader">NAVIGATION</div>
 
     <button class="menuButton menuActive">
         DASHBOARD
     </button>
 
-
     <button class="menuButton"
-            onclick="OpenGameFolder">
-
+            onclick="vbscript:OpenGameFolder">
         GAME FOLDER
-
     </button>
-
 
     <button class="menuButton"
-            onclick="CheckForUpdates">
-
+            onclick="vbscript:CheckForUpdates">
         UPDATES
-
     </button>
-
 
     <div class="menuLine"></div>
 
-
-    <div class="menuHeader">
-        SYSTEM
-    </div>
-
+    <div class="menuHeader">SYSTEM</div>
 
     <button class="menuButton"
-            onclick="OpenSettings">
-
+            onclick="vbscript:OpenSettings">
         SETTINGS
-
     </button>
-
 
     <button class="menuButton"
-            onclick="AboutLauncher">
-
+            onclick="vbscript:AboutLauncher">
         ABOUT
-
     </button>
-
 
     <button class="exitButton"
-            onclick="ExitGame">
-
+            onclick="vbscript:ExitGame">
         EXIT LAUNCHER
-
     </button>
+
+    <div class="sidebarFooter">
+        <div class="sidebarFooterLabel">&#10052; MERRY CHRISTMAS</div>
+        <div class="sidebarFooterValue">SJ GAMING PRO</div>
+        <div class="sidebarFooterSub">WINTER EDITION</div>
+    </div>
 
 </div>
 
@@ -2438,125 +3106,118 @@ End Sub
 
 <div class="content">
 
-    <div class="smallTitle">
-        JAIDEN GAMING / DASHBOARD
+    <div class="headerRow">
+        <div class="smallTitle">JAIDEN GAMING  /  CHRISTMAS EDITION</div>
+        <div class="mainTitle">GAMING <span>CENTER</span></div>
+        <div class="mainSub">Select your title and launch directly with SJ Gaming.</div>
     </div>
 
 
-    <div class="mainTitle">
-        GAMING <span>CENTER</span>
-    </div>
-
+    <!-- GTA V CARD -->
 
     <div class="gameCard">
 
-        <div class="gameLabel">
-            AVAILABLE GAME
-        </div>
+        <div class="gameBadge">&#10052; AVAILABLE NOW</div>
 
-
-        <div class="gameName">
-            GRAND THEFT AUTO V
-        </div>
-
+        <div class="gameName">GRAND THEFT AUTO V</div>
 
         <div class="gameDescription">
             Roleplay launcher with SJ Gaming
         </div>
 
+        <div class="gameTags">
+            <span class="gameTag">ROLEPLAY</span>
+            <span class="gameTag">SJ GAMING</span>
+            <span class="gameTag">RAGE HOOK</span>
+            <span class="gameTag gameTagFestive">&#10052; WINTER</span>
+        </div>
 
         <button id="playButton"
                 class="playButton"
-                onclick="PlayGame">
-
+                onclick="vbscript:PlayGame">
             PLAY GAME
-
         </button>
 
     </div>
 
 
-    <div class="gameCard"
-         style="margin-top: 16px;">
+    <!-- GTA VI CARD -->
 
-        <div class="gameLabel">
-            UPCOMING GAME
-        </div>
+    <div class="gameCard gameCardUpcoming">
 
+        <div class="gameBadge gameBadgeUpcoming">&#10052; UPCOMING GAME</div>
 
-        <div class="gameName">
-            GRAND THEFT AUTO VI
-        </div>
-
+        <div class="gameName">GRAND THEFT AUTO VI</div>
 
         <div class="gameDescription">
             Coming soon on SJ Gaming
         </div>
 
+        <div class="gameTags">
+            <span class="gameTag">NEXT-GEN</span>
+            <span class="gameTag">SJ GAMING</span>
+        </div>
 
         <button id="playButtonVI"
-                class="playButton"
-                onclick="PlayGameVI">
-
+                class="playButton playButtonUpcoming"
+                onclick="vbscript:PlayGameVI">
             PLAY GAME
-
         </button>
 
     </div>
 
 
-    <!-- STATUS -->
+    <!-- BOTTOM STATUS + DEVELOPER GRID -->
 
-    <div class="statusPanel">
+    <div class="bottomGrid">
 
-        <div class="statusHeader">
-            SYSTEM STATUS
-        </div>
+        <div class="bottomColLeft">
 
+            <div class="statusPanel">
 
-        <div class="statusRow">
+                <div class="statusHeader">
+                    SYSTEM STATUS
+                </div>
 
-            <span class="statusName">
-                GRAND THEFT AUTO V
-            </span>
+                <div class="statusRow">
+                    <span class="statusName">
+                        GRAND THEFT AUTO V
+                    </span>
+                    <span id="gtaStatus" class="statusValueCell">
+                        CHECKING...
+                    </span>
+                </div>
 
+                <div class="statusRow statusRowLast">
+                    <span class="statusName">
+                        SJ GAMING
+                    </span>
+                    <span id="sjStatus" class="statusValueCell">
+                        CHECKING...
+                    </span>
+                </div>
 
-            <span id="gtaStatus">
-                CHECKING...
-            </span>
-
-        </div>
-
-
-        <div class="statusRow">
-
-            <span class="statusName">
-                SJ GAMING
-            </span>
-
-
-            <span id="sjStatus">
-                CHECKING...
-            </span>
-
-        </div>
-
-    </div>
-
-
-    <!-- INFO -->
-
-    <div class="infoContainer">
-
-        <div class="infoCard">
-
-            <div class="infoTitle">
-                DEVELOPED BY
             </div>
 
+        </div>
 
-            <div class="infoValue">
-                SJ GAMING
+
+        <div class="bottomColRight">
+
+            <div class="infoCard">
+
+                <div class="infoTitle">
+                    DEVELOPED BY
+                </div>
+
+                <div class="infoValue">
+                    SJ GAMING
+                </div>
+
+                <div class="infoSub">
+                    Designed &amp; engineered exclusively for Jaiden Gaming Launcher.
+                </div>
+
             </div>
 
         </div>
@@ -2565,11 +3226,8 @@ End Sub
 
 
     <div class="footer">
-
-        JAIDEN GAMING DASHBOARD -
-        DEVELOPED BY SJ GAMING -
-        VERSION <span id="footerVersion">6.9</span>
-
+        JAIDEN GAMING DASHBOARD &nbsp;-&nbsp; DEVELOPED BY SJ GAMING &nbsp;-&nbsp; VERSION <span id="footerVersion">6.3</span>
+        <span class="footerSnow">&#10052; CHRISTMAS EDITION</span>
     </div>
 
 </div>
@@ -2583,25 +3241,20 @@ End Sub
     <div class="comingSoonBox">
 
         <div class="comingSoonBrand">
-            JAIDEN GAMING
+            &#10052; JAIDEN GAMING &#10052;
         </div>
-
 
         <div class="comingSoonTitle">
             COMING SOON
         </div>
 
-
         <div class="comingSoonText">
             Grand Theft Auto VI is coming soon.
         </div>
 
-
         <button class="comingSoonOkButton"
-                onclick="CloseComingSoon">
-
+                onclick="vbscript:CloseComingSoon">
             OK
-
         </button>
 
     </div>
@@ -2617,35 +3270,27 @@ End Sub
     <div class="updateBox">
 
         <div class="updateBrand">
-            JAIDEN GAMING
+            &#10052; JAIDEN GAMING &#10052;
         </div>
-
 
         <div class="updateTitle">
             Enjoy The Game Jaiden!
         </div>
 
-
         <div class="updateText">
             Please wait, the game is loading...
         </div>
 
-
         <div class="updateAnimation">
-
             <span></span>
             <span></span>
             <span></span>
             <span></span>
-
         </div>
 
-
         <div id="loadingStatus"
-             style="color:#00ff88;font-size:11px;margin-top:10px;">
-
+             style="color:#00ff88;font-size:11px;font-weight:700;letter-spacing:1.5px;margin-top:12px;">
             PREPARING GAME...
-
         </div>
 
     </div>
@@ -2661,47 +3306,37 @@ End Sub
     <div class="updateBox">
 
         <div class="updateBrand">
-            JAIDEN GAMING
+            &#10052; JAIDEN GAMING &#10052;
         </div>
-
 
         <div class="updateTitle">
             UPDATE CENTER
         </div>
 
-
         <div id="updateText"
              class="updateText">
-
             Checking GitHub for updates...
-
         </div>
-
 
         <div id="updateChecking"
              class="updateAnimation">
-
             <span></span>
             <span></span>
             <span></span>
             <span></span>
-
         </div>
-
 
         <div id="updateAvailable"
              style="display:none;">
 
             <div style="
                 color:#00ff88;
-                font-size:18px;
-                font-weight:bold;
-                margin-bottom:5px;">
-
+                font-size:16px;
+                font-weight:800;
+                letter-spacing:1.5px;
+                margin-bottom:6px;">
                 NEW VERSION AVAILABLE
-
             </div>
-
 
             <div class="whatsNewBox">
 
@@ -2709,72 +3344,54 @@ End Sub
                     WHAT'S NEW
                 </div>
 
-
                 <div id="whatsNewContent"
                      class="whatsNewContent">
-
                     <div>
                         <span class="whatsNewBullet">+</span>
                         Loading changes from GitHub...
                     </div>
-
                 </div>
 
             </div>
 
-
             <button class="updateButton updateNow"
-                    onclick="UpdateNow">
-
+                    onclick="vbscript:UpdateNow">
                 UPDATE NOW
-
             </button>
 
-
             <button class="updateButton updateLater"
-                    onclick="UpdateLater">
-
+                    onclick="vbscript:UpdateLater">
                 UPDATE LATER
-
             </button>
 
         </div>
-
 
         <div id="updateInstalling"
              style="display:none;">
 
             <div class="updateAnimation">
-
                 <span></span>
                 <span></span>
                 <span></span>
                 <span></span>
-
             </div>
-
 
             <div style="
                 color:#00ff88;
-                font-size:18px;
-                font-weight:bold;">
-
+                font-size:17px;
+                font-weight:800;
+                letter-spacing:1.5px;">
                 INSTALLING UPDATE...
-
             </div>
 
-
             <div style="
-                color:#777777;
+                color:#7d998a;
                 font-size:11px;
                 margin-top:12px;">
-
                 Downloading from SJ Server...
-
             </div>
 
         </div>
-
 
         <div id="updateCompleted"
              style="display:none;">
@@ -2782,21 +3399,16 @@ End Sub
             <div style="
                 color:#00ff88;
                 font-size:20px;
-                font-weight:bold;
+                font-weight:800;
                 letter-spacing:2px;">
-
                 UPDATE COMPLETED
-
             </div>
 
-
             <div style="
-                color:#777777;
+                color:#7d998a;
                 font-size:11px;
                 margin-top:12px;">
-
                 Restarting JAIDEN GAMING...
-
             </div>
 
         </div>
@@ -2817,22 +3429,17 @@ End Sub
             JAIDEN GAMING SECURITY
         </div>
 
-
         <div class="loginTitle">
             ADMIN ACCESS
         </div>
 
-
         <div class="loginDescription">
-            Administrator authentication is required
-            to access Settings.
+            Administrator authentication is required to access Settings.
         </div>
-
 
         <label class="inputLabel">
             LOGIN ID
         </label>
-
 
         <input
             id="loginID"
@@ -2842,14 +3449,12 @@ End Sub
             spellcheck="false"
             maxlength="50"
             value="1111111111111111111111"
-            onkeyup="ProtectLoginID"
-            onkeydown="ProtectLoginID">
-
+            onkeyup="vbscript:ProtectLoginID"
+            onkeydown="vbscript:ProtectLoginID">
 
         <label class="inputLabel">
             PASSWORD
         </label>
-
 
         <input
             id="loginPassword"
@@ -2858,31 +3463,22 @@ End Sub
             autocomplete="off"
             maxlength="50"
             value="11111111111111111111"
-            onkeyup="ProtectPassword"
-            onkeydown="ProtectPassword">
-
+            onkeyup="vbscript:ProtectPassword"
+            onkeydown="vbscript:ProtectPassword">
 
         <button class="loginButton"
-                onclick="AdminLogin">
-
+                onclick="vbscript:AdminLogin">
             LOGIN
-
         </button>
-
 
         <button class="cancelButton"
-                onclick="CancelLogin">
-
+                onclick="vbscript:CancelLogin">
             CANCEL
-
         </button>
-
 
         <div id="loginError"
              class="loginError">
-
             ACCESS DENIED
-
         </div>
 
     </div>
@@ -2901,33 +3497,23 @@ End Sub
             JAIDEN GAMING SECURITY
         </div>
 
-
         <div class="lockTitle">
             ADMIN ACCESS LOCKED
         </div>
 
-
         <div class="lockMessage">
-
             End to End Encryption Data Protection Activated
-
             <br><br>
-
             Contact Admin for unlock
-
         </div>
-
 
         <div class="lockSub">
             Maximum login attempts exceeded.
         </div>
 
-
         <button class="closeSettings"
-                onclick="CloseLockScreen">
-
+                onclick="vbscript:CloseLockScreen">
             CLOSE
-
         </button>
 
     </div>
@@ -2946,71 +3532,29 @@ End Sub
             JAIDEN GAMING SETTINGS
         </div>
 
-
         <div class="settingRow">
-
-            <span class="settingName">
-                GAME
-            </span>
-
-
-            <span class="settingValue">
-                GRAND THEFT AUTO V
-            </span>
-
+            <span class="settingName">GAME</span>
+            <span class="settingValue">GRAND THEFT AUTO V</span>
         </div>
 
-
         <div class="settingRow">
-
-            <span class="settingName">
-                SJ GAMING
-            </span>
-
-
-            <span class="settingValue">
-                ENABLED
-            </span>
-
+            <span class="settingName">SJ GAMING</span>
+            <span class="settingValue">ENABLED</span>
         </div>
 
-
         <div class="settingRow">
-
-            <span class="settingName">
-                LAUNCH DELAY
-            </span>
-
-
-            <span class="settingValue">
-                10 SECONDS
-            </span>
-
+            <span class="settingName">LAUNCH DELAY</span>
+            <span class="settingValue">10 SECONDS</span>
         </div>
 
-
         <div class="settingRow">
-
-            <span class="settingName">
-                LAUNCHER VERSION
-            </span>
-
-
-            <span id="settingsVersion"
-                  class="settingValue">
-
-                6.9
-
-            </span>
-
+            <span class="settingName">LAUNCHER VERSION</span>
+            <span id="settingsVersion" class="settingValue">6.3</span>
         </div>
-
 
         <button class="closeSettings"
-                onclick="CloseSettings">
-
+                onclick="vbscript:CloseSettings">
             CLOSE SETTINGS
-
         </button>
 
     </div>
