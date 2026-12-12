@@ -167,6 +167,2964 @@ html, body {
     top: 70px;
     bottom: 0;
     padding: 28px;
+    overflow-y: auto;
+}
+
+.smallTitle {
+    color: #666666;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 7px;
+}
+
+.mainTitle {
+    color: white;
+    font-size: 27px;
+    font-weight: bold;
+    margin-bottom: 24px;
+}
+
+.mainTitle span {
+    color: #00ff88;
+}
+
+.gameCard {
+    position: relative;
+    width: 96%;
+    height: 205px;
+    background: #0d1411;
+    border: 1px solid #1e3529;
+    border-radius: 8px;
+    padding: 25px;
+}
+
+.gameLabel {
+    color: #00ff88;
+    font-size: 10px;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.gameName {
+    color: white;
+    font-size: 25px;
+    font-weight: bold;
+}
+
+.gameDescription {
+    color: #777777;
+    font-size: 12px;
+    margin-top: 8px;
+}
+
+.playButton {
+    position: absolute;
+    right: 25px;
+    top: 83px;
+    width: 210px;
+    height: 60px;
+    background: #00c853;
+    border: none;
+    border-radius: 7px;
+    color: white;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.playButton:hover {
+    background: #00e866;
+}
+
+.statusPanel {
+    width: 96%;
+    height: 165px;
+    margin-top: 20px;
+    background: #0a0f0c;
+    border: 1px solid #19291f;
+    border-radius: 7px;
+}
+
+.statusHeader {
+    height: 42px;
+    padding: 15px 18px;
+    color: #666666;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    border-bottom: 1px solid #162019;
+}
+
+.statusRow {
+    height: 38px;
+    padding: 11px 18px;
+    font-size: 11px;
+}
+
+.statusName {
+    display: inline-block;
+    width: 220px;
+    color: #aaaaaa;
+}
+
+.ready {
+    color: #00ff88;
+    font-weight: bold;
+}
+
+.error {
+    color: #ff4444;
+    font-weight: bold;
+}
+
+.infoContainer {
+    width: 96%;
+    margin-top: 20px;
+}
+
+.infoCard {
+    display: inline-block;
+    width: 30%;
+    height: 75px;
+    margin-right: 2%;
+    background: #0d1310;
+    border: 1px solid #19281f;
+    border-radius: 6px;
+    padding: 14px;
+}
+
+.infoTitle {
+    color: #555555;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.infoValue {
+    color: #00ff88;
+    font-size: 13px;
+    font-weight: bold;
+    margin-top: 8px;
+}
+
+.footer {
+    margin-top: 22px;
+    padding-bottom: 15px;
+    color: #3f4944;
+    font-size: 9px;
+    letter-spacing: 1px;
+}
+
+.overlay {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background: #070a09;
+    z-index: 1000;
+}
+
+.updateBox {
+    position: absolute;
+    width: 470px;
+    left: 50%;
+    top: 50%;
+    margin-left: -235px;
+    margin-top: -190px;
+    padding: 42px 35px;
+    text-align: center;
+    background: #0c1310;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+}
+
+.updateBrand {
+    color: #00ff88;
+    font-size: 10px;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.updateTitle {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.updateText {
+    color: #888888;
+    font-size: 13px;
+    margin-bottom: 25px;
+}
+
+.updateAnimation {
+    width: 190px;
+    height: 35px;
+    margin: 0 auto 15px auto;
+}
+
+.updateAnimation span {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    margin: 12px 5px 0 5px;
+    background: #00ff88;
+    border-radius: 50%;
+}
+
+.updateButton {
+    width: 175px;
+    height: 42px;
+    margin: 6px;
+    border-radius: 5px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.updateNow {
+    background: #00c853;
+    border: none;
+}
+
+.updateNow:hover {
+    background: #00e866;
+}
+
+.updateLater {
+    background: #242b27;
+    border: 1px solid #34443a;
+}
+
+.updateLater:hover {
+    background: #303b34;
+}
+
+.comingSoonBox {
+    position: absolute;
+    width: 440px;
+    left: 50%;
+    top: 50%;
+    margin-left: -220px;
+    margin-top: -135px;
+    padding: 38px 35px;
+    text-align: center;
+    background: #0c1310;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #003d20;
+}
+
+.comingSoonBrand {
+    color: #00ff88;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 16px;
+}
+
+.comingSoonTitle {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 10px;
+}
+
+.comingSoonText {
+    color: #888888;
+    font-size: 13px;
+    margin-bottom: 24px;
+}
+
+.comingSoonOkButton {
+    width: 160px;
+    height: 42px;
+    background: #00c853;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.comingSoonOkButton:hover {
+    background: #00e866;
+}
+
+.loginBox {
+    position: absolute;
+    width: 520px;
+    left: 50%;
+    top: 50%;
+    margin-left: -260px;
+    margin-top: -235px;
+    padding: 35px 45px;
+    background: #101512;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+    box-shadow: 0 0 35px #003d20;
+}
+
+.loginBrand {
+    color: #00ff88;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    text-align: center;
+    margin-bottom: 14px;
+}
+
+.loginTitle {
+    color: white;
+    text-align: center;
+    font-size: 23px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.loginDescription {
+    color: #777777;
+    text-align: center;
+    font-size: 12px;
+    margin-bottom: 27px;
+}
+
+.inputLabel {
+    color: #aaaaaa;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    margin-bottom: 8px;
+    display: block;
+}
+
+.loginInput {
+    display: block;
+    width: 100%;
+    height: 46px;
+    background: #ffffff;
+    color: #000000;
+    border: 1px solid #385043;
+    border-radius: 4px;
+    padding: 0 14px;
+    margin: 0 0 18px 0;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 16px;
+    outline: none;
+}
+
+.loginInput:focus {
+    border: 1px solid #00ff88;
+}
+
+.loginButton {
+    display: block;
+    width: 100%;
+    height: 45px;
+    background: #00c853;
+    border: none;
+    border-radius: 5px;
+    color: white;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.loginButton:hover {
+    background: #00e866;
+}
+
+.cancelButton {
+    display: block;
+    width: 100%;
+    height: 40px;
+    margin-top: 10px;
+    background: #1a211d;
+    border: 1px solid #29382f;
+    border-radius: 5px;
+    color: #aaaaaa;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.cancelButton:hover {
+    color: white;
+    background: #222c26;
+}
+
+.loginError {
+    display: none;
+    color: #ff4444;
+    font-size: 11px;
+    text-align: center;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.lockBox {
+    position: absolute;
+    width: 520px;
+    left: 50%;
+    top: 50%;
+    margin-left: -260px;
+    margin-top: -190px;
+    padding: 45px 35px;
+    text-align: center;
+    background: #0c1310;
+    border: 1px solid #ff3333;
+    border-radius: 8px;
+}
+
+.lockBrand {
+    color: #ff3333;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 20px;
+}
+
+.lockTitle {
+    color: white;
+    font-size: 22px;
+    font-weight: bold;
+    margin-bottom: 18px;
+}
+
+.lockMessage {
+    color: #ff5555;
+    font-size: 13px;
+    line-height: 1.7;
+    font-weight: bold;
+}
+
+.lockSub {
+    color: #777777;
+    font-size: 11px;
+    margin-top: 20px;
+}
+
+.settingsBox {
+    position: absolute;
+    width: 560px;
+    left: 50%;
+    top: 50%;
+    margin-left: -280px;
+    margin-top: -230px;
+    padding: 30px;
+    background: #0c1310;
+    border: 1px solid #00ff88;
+    border-radius: 8px;
+}
+
+.settingsTitle {
+    color: #00ff88;
+    font-size: 21px;
+    font-weight: bold;
+    margin-bottom: 22px;
+}
+
+.settingRow {
+    display: table;
+    width: 100%;
+    height: 48px;
+    padding: 0 14px;
+    margin-bottom: 8px;
+    background: #0a0f0c;
+    border: 1px solid #19291f;
+    border-radius: 5px;
+}
+
+.settingName {
+    display: table-cell;
+    width: 190px;
+    color: #aaaaaa;
+    font-size: 11px;
+    font-weight: bold;
+    vertical-align: middle;
+    text-align: left;
+    letter-spacing: 1px;
+    white-space: nowrap;
+}
+
+.settingValue {
+    display: table-cell;
+    width: auto;
+    color: #00ff88;
+    font-size: 11px;
+    font-weight: bold;
+    vertical-align: middle;
+    text-align: left;
+    padding-left: 20px;
+    white-space: nowrap;
+}
+
+.closeSettings {
+    width: 100%;
+    height: 42px;
+    margin-top: 15px;
+    background: #1a211d;
+    border: 1px solid #29382f;
+    border-radius: 5px;
+    color: #aaaaaa;
+    font-size: 12px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.closeSettings:hover {
+    color: white;
+    background: #222c26;
+}
+
+
+/* WHATS NEW */
+
+.whatsNewBox {
+    margin: 18px auto 20px auto;
+    width: 100%;
+    padding: 17px 20px;
+    background: #09110d;
+    border: 1px solid #1d4b34;
+    border-radius: 7px;
+    text-align: left;
+}
+
+.whatsNewHeader {
+    color: #00ff88;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #183024;
+}
+
+.whatsNewContent {
+    color: #aaaaaa;
+    font-size: 12px;
+    line-height: 1.8;
+    white-space: normal;
+}
+
+.whatsNewContent div {
+    margin-bottom: 5px;
+}
+
+.whatsNewBullet {
+    color: #00ff88;
+    font-weight: bold;
+    margin-right: 7px;
+}
+
+</style>
+
+
+<script language="VBScript">
+
+Option Explicit
+
+Dim shell
+Dim fso
+
+Dim gameFolder
+Dim gtaExe
+Dim rageExe
+Dim launcherPath
+
+'========================================================
+' GITHUB UPDATE FILES
+'========================================================
+
+Dim githubHTA
+Dim githubVersion
+Dim githubWhatsNew
+
+Dim updateFolder
+Dim updateFile
+Dim updateVersionFile
+Dim whatsNewFile
+Dim renamedUpdateFile
+
+Dim launcherVersion
+Dim updateVersion
+
+Dim githubVersionText
+Dim githubWhatsNewText
+
+
+'========================================================
+' LOGIN
+'========================================================
+
+Dim adminID
+Dim adminPassword
+
+Dim loginIDPrefix
+Dim passwordPrefix
+
+Dim failedAttempts
+Dim settingsLocked
+
+Dim restartFlagFile
+
+
+Set shell = CreateObject("WScript.Shell")
+Set fso = CreateObject("Scripting.FileSystemObject")
+
+
+'========================================================
+' VERSION
+'========================================================
+
+launcherVersion = "7.3"
+updateVersion = ""
+
+githubVersionText = ""
+githubWhatsNewText = ""
+
+
+'========================================================
+' PATHS
+'========================================================
+
+gameFolder = "D:\Games\Grand Theft Auto V"
+
+gtaExe = gameFolder & "\PlayGTAV.exe"
+
+rageExe = gameFolder & "\RAGEPluginHook.exe"
+
+launcherPath = _
+"C:\Users\sujo2\OneDrive\Documents\Jaiden Launcher\JaidenLauncher.hta"
+
+
+'========================================================
+' UPDATE STORAGE
+'
+' GitHub is now the SOURCE.
+'
+' The downloaded files are temporarily stored here.
+'========================================================
+
+updateFolder = _
+shell.ExpandEnvironmentStrings("%TEMP%") & _
+"\JaidenGamingUpdates"
+
+updateFile = _
+updateFolder & "\JaidenLauncher.hta"
+
+updateVersionFile = _
+updateFolder & "\version.txt"
+
+whatsNewFile = _
+updateFolder & "\whatsnew.txt"
+
+renamedUpdateFile = _
+updateFolder & "\JaidenLauncher.hta.installed"
+
+
+'========================================================
+' GITHUB RAW URLS
+'
+' Built in pieces so the URL remains easy to edit.
+'========================================================
+
+githubHTA = _
+"https://" & _
+"raw.githubusercontent.com/" & _
+"sujithjoseofficial/" & _
+"JaidenGaming/" & _
+"refs/heads/main/" & _
+"JaidenLauncher.hta"
+
+githubVersion = _
+"https://" & _
+"raw.githubusercontent.com/" & _
+"sujithjoseofficial/" & _
+"JaidenGaming/" & _
+"refs/heads/main/" & _
+"version.txt"
+
+githubWhatsNew = _
+"https://" & _
+"raw.githubusercontent.com/" & _
+"sujithjoseofficial/" & _
+"JaidenGaming/" & _
+"refs/heads/main/" & _
+"whatsnew.txt"
+
+
+'========================================================
+' LOGIN
+'========================================================
+
+loginIDPrefix = "1111111111111111111111"
+
+passwordPrefix = "11111111111111111111"
+
+adminID = loginIDPrefix & "SJGAMING"
+
+adminPassword = passwordPrefix & "4848"
+
+failedAttempts = 0
+settingsLocked = False
+
+
+'========================================================
+' WINDOW LOAD
+'========================================================
+
+Sub Window_OnLoad
+
+    CheckStatus
+
+    SetVersionDisplay
+
+    window.setTimeout "AutoOpenUpdates", 1200
+
+End Sub
+
+
+'========================================================
+' AUTOMATIC GITHUB UPDATE CHECK
+'========================================================
+
+Sub AutoOpenUpdates
+
+    CheckForUpdatesSilent
+
+End Sub
+
+
+Sub CheckForUpdatesSilent
+
+    Dim remoteVersionText
+    Dim localNumber
+    Dim remoteNumber
+
+    remoteVersionText = ""
+
+    '----------------------------------------------------
+    ' GET version.txt DIRECTLY FROM GITHUB
+    '----------------------------------------------------
+
+    remoteVersionText = DownloadText(githubVersion)
+
+    If remoteVersionText = "" Then
+
+        Exit Sub
+
+    End If
+
+
+    remoteVersionText = CleanVersionText(remoteVersionText)
+
+    If remoteVersionText = "" Then
+
+        Exit Sub
+
+    End If
+
+
+    githubVersionText = remoteVersionText
+
+    updateVersion = remoteVersionText
+
+
+    localNumber = GetVersionNumber(launcherVersion)
+
+    remoteNumber = GetVersionNumber(remoteVersionText)
+
+
+    If remoteNumber > localNumber Then
+
+        CheckForUpdates
+
+    End If
+
+End Sub
+
+
+'========================================================
+' UPDATE CHECK WINDOW
+'========================================================
+
+Sub CheckForUpdates
+
+    document.getElementById("updateOverlay").style.display = "block"
+
+    document.getElementById("updateChecking").style.display = "block"
+
+    document.getElementById("updateAvailable").style.display = "none"
+
+    document.getElementById("updateInstalling").style.display = "none"
+
+    document.getElementById("updateCompleted").style.display = "none"
+
+    document.getElementById("updateText").innerHTML = _
+        "CHECKING SJ SERVER FOR UPDATES..."
+
+    window.setTimeout "CheckGitHubUpdate", 300
+
+End Sub
+
+
+'========================================================
+' CHECK GITHUB VERSION
+'========================================================
+
+Sub CheckGitHubUpdate
+
+    Dim remoteVersionText
+    Dim localNumber
+    Dim remoteNumber
+
+    remoteVersionText = ""
+
+    document.getElementById("updateChecking").style.display = "block"
+
+    document.getElementById("updateText").innerHTML = _
+        "CONNECTING TO GITHUB..."
+
+
+    '----------------------------------------------------
+    ' DOWNLOAD VERSION.TXT
+    '----------------------------------------------------
+
+    remoteVersionText = DownloadText(githubVersion)
+
+
+    If remoteVersionText = "" Then
+
+        document.getElementById("updateChecking").style.display = "none"
+
+        document.getElementById("updateText").innerHTML = _
+            "COULD NOT CONNECT TO GITHUB." & _
+            "<br><br>" & _
+            "Please check your internet connection."
+
+        window.setTimeout "CloseUpdateAfterCheck", 4000
+
+        Exit Sub
+
+    End If
+
+
+    remoteVersionText = CleanVersionText(remoteVersionText)
+
+
+    If remoteVersionText = "" Then
+
+        document.getElementById("updateChecking").style.display = "none"
+
+        document.getElementById("updateText").innerHTML = _
+            "GITHUB VERSION FILE IS EMPTY OR INVALID."
+
+        window.setTimeout "CloseUpdateAfterCheck", 4000
+
+        Exit Sub
+
+    End If
+
+
+    githubVersionText = remoteVersionText
+
+    updateVersion = remoteVersionText
+
+
+    localNumber = GetVersionNumber(launcherVersion)
+
+    remoteNumber = GetVersionNumber(remoteVersionText)
+
+
+    document.getElementById("updateChecking").style.display = "none"
+
+
+    '====================================================
+    ' NEW VERSION
+    '====================================================
+
+    If remoteNumber > localNumber Then
+
+        document.getElementById("updateAvailable").style.display = "block"
+
+        document.getElementById("updateText").innerHTML = _
+            "NEW VERSION AVAILABLE" & _
+            "<br><br>" & _
+            "Installed: v" & launcherVersion & _
+            "<br>" & _
+            "Available: v" & remoteVersionText
+
+        '------------------------------------------------
+        ' Download What's New from GitHub
+        '------------------------------------------------
+
+        LoadGitHubWhatsNew
+
+        Exit Sub
+
+    End If
+
+
+    '====================================================
+    ' SAME VERSION
+    '====================================================
+
+    If remoteNumber = localNumber Then
+
+        document.getElementById("updateText").innerHTML = _
+            "YOUR JAIDEN GAMING LAUNCHER IS UP TO DATE." & _
+            "<br><br>" & _
+            "Current Version: v" & launcherVersion
+
+        window.setTimeout "CloseUpdateAfterCheck", 3000
+
+        Exit Sub
+
+    End If
+
+
+    '====================================================
+    ' REMOTE VERSION IS OLDER
+    '====================================================
+
+    document.getElementById("updateText").innerHTML = _
+        "NO NEWER UPDATE IS AVAILABLE." & _
+        "<br><br>" & _
+        "Installed: v" & launcherVersion & _
+        "<br>" & _
+        "GitHub: v" & remoteVersionText
+
+    window.setTimeout "CloseUpdateAfterCheck", 3000
+
+End Sub
+
+
+'========================================================
+' DOWNLOAD WHAT'S NEW FROM GITHUB
+'========================================================
+
+Sub LoadGitHubWhatsNew
+
+    Dim whatsNewText
+    Dim line
+    Dim lines
+    Dim i
+    Dim whatsNewHTML
+
+    whatsNewText = ""
+
+    document.getElementById("updateText").innerHTML = _
+        "SJ SERVER ONLINE 3.0"
+
+
+    whatsNewText = DownloadText(githubWhatsNew)
+
+
+    If whatsNewText = "" Then
+
+        document.getElementById("whatsNewContent").innerHTML = _
+            "<div>" & _
+            "<span class='whatsNewBullet'>+</span>" & _
+            "New launcher improvements and fixes" & _
+            "</div>"
+
+        Exit Sub
+
+    End If
+
+
+    githubWhatsNewText = whatsNewText
+
+    whatsNewHTML = ""
+
+    lines = Split(Replace(whatsNewText, vbCrLf, vbLf), vbLf)
+
+
+    For i = 0 To UBound(lines)
+
+        line = Trim(lines(i))
+
+
+        If line <> "" Then
+
+            whatsNewHTML = whatsNewHTML & _
+                "<div>" & _
+                "<span class='whatsNewBullet'>+</span>" & _
+                HtmlEncode(line) & _
+                "</div>"
+
+        End If
+
+    Next
+
+
+    If whatsNewHTML = "" Then
+
+        whatsNewHTML = _
+            "<div>" & _
+            "<span class='whatsNewBullet'>+</span>" & _
+            "New launcher improvements and fixes" & _
+            "</div>"
+
+    End If
+
+
+    document.getElementById("whatsNewContent").innerHTML = _
+        whatsNewHTML
+
+End Sub
+
+
+'========================================================
+' GENERIC GITHUB TEXT DOWNLOAD
+'
+' Uses MSXML2.XMLHTTP.
+'
+' Timestamp prevents old cached data.
+'========================================================
+
+Function DownloadText(url)
+
+    Dim http
+    Dim finalURL
+    Dim resultText
+
+    DownloadText = ""
+
+    On Error Resume Next
+
+    Set http = CreateObject("MSXML2.XMLHTTP")
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        Set http = CreateObject("Microsoft.XMLHTTP")
+
+    End If
+
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    finalURL = url & "?_=" & CStr(Timer * 1000)
+
+
+    http.Open "GET", finalURL, False
+
+    http.setRequestHeader "Cache-Control", "no-cache"
+
+    http.setRequestHeader "Pragma", "no-cache"
+
+    http.setRequestHeader "User-Agent", _
+        "JaidenGamingLauncher"
+
+
+    http.Send
+
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    If http.Status >= 200 And http.Status < 300 Then
+
+        resultText = http.responseText
+
+        DownloadText = resultText
+
+    Else
+
+        DownloadText = ""
+
+    End If
+
+
+    Set http = Nothing
+
+    On Error GoTo 0
+
+End Function
+
+
+'========================================================
+' DOWNLOAD BINARY / HTA FILE FROM GITHUB
+'
+' Uses ADODB.Stream.
+'========================================================
+
+Function DownloadFile(url, destination)
+
+    Dim http
+    Dim stream
+    Dim finalURL
+
+    DownloadFile = False
+
+    On Error Resume Next
+
+    Set http = CreateObject("MSXML2.XMLHTTP")
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        Set http = CreateObject("Microsoft.XMLHTTP")
+
+    End If
+
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    finalURL = url & "?_=" & CStr(Timer * 1000)
+
+
+    http.Open "GET", finalURL, False
+
+    http.setRequestHeader "Cache-Control", "no-cache"
+
+    http.setRequestHeader "Pragma", "no-cache"
+
+    http.setRequestHeader "User-Agent", _
+        "JaidenGamingLauncher"
+
+
+    http.Send
+
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        Set http = Nothing
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    If http.Status < 200 Or http.Status >= 300 Then
+
+        Set http = Nothing
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    Set stream = CreateObject("ADODB.Stream")
+
+
+    If Err.Number <> 0 Then
+
+        Err.Clear
+
+        Set http = Nothing
+
+        On Error GoTo 0
+
+        Exit Function
+
+    End If
+
+
+    stream.Type = 1
+
+    stream.Open
+
+    stream.Write http.responseBody
+
+
+    If fso.FileExists(destination) Then
+
+        fso.DeleteFile destination, True
+
+    End If
+
+
+    stream.SaveToFile destination, 2
+
+    stream.Close
+
+
+    Set stream = Nothing
+
+    Set http = Nothing
+
+
+    If fso.FileExists(destination) Then
+
+        If fso.GetFile(destination).Size > 0 Then
+
+            DownloadFile = True
+
+        End If
+
+    End If
+
+
+    On Error GoTo 0
+
+End Function
+
+
+'========================================================
+' CLEAN VERSION TEXT
+'========================================================
+
+Function CleanVersionText(value)
+
+    Dim result
+
+    result = Trim(value)
+
+    result = Replace(result, vbCr, "")
+
+    result = Replace(result, vbLf, "")
+
+    result = Replace(result, Chr(34), "")
+
+    result = Trim(result)
+
+
+    If LCase(Left(result, 1)) = "v" Then
+
+        result = Mid(result, 2)
+
+    End If
+
+
+    CleanVersionText = result
+
+End Function
+
+
+'========================================================
+' HTML ENCODE
+'========================================================
+
+Function HtmlEncode(value)
+
+    value = Replace(value, "&", "&amp;")
+
+    value = Replace(value, "<", "&lt;")
+
+    value = Replace(value, ">", "&gt;")
+
+    value = Replace(value, """", "&quot;")
+
+    HtmlEncode = value
+
+End Function
+
+
+'========================================================
+' VERSION NUMBER
+'========================================================
+
+Function GetVersionNumber(versionText)
+
+    Dim parts
+    Dim major
+    Dim minor
+    Dim patch
+    Dim cleanVersion
+
+    cleanVersion = Trim(versionText)
+
+
+    If LCase(Left(cleanVersion, 1)) = "v" Then
+
+        cleanVersion = Mid(cleanVersion, 2)
+
+    End If
+
+
+    parts = Split(cleanVersion, ".")
+
+    major = 0
+    minor = 0
+    patch = 0
+
+
+    If UBound(parts) >= 0 Then
+
+        If IsNumeric(parts(0)) Then
+
+            major = CInt(parts(0))
+
+        End If
+
+    End If
+
+
+    If UBound(parts) >= 1 Then
+
+        If IsNumeric(parts(1)) Then
+
+            minor = CInt(parts(1))
+
+        End If
+
+    End If
+
+
+    If UBound(parts) >= 2 Then
+
+        If IsNumeric(parts(2)) Then
+
+            patch = CInt(parts(2))
+
+        End If
+
+    End If
+
+
+    GetVersionNumber = _
+        (major * 10000) + _
+        (minor * 100) + _
+        patch
+
+End Function
+
+
+'========================================================
+' CLOSE UPDATE WINDOW
+'========================================================
+
+Sub CloseUpdateAfterCheck
+
+    document.getElementById("updateOverlay").style.display = "none"
+
+End Sub
+
+
+'========================================================
+' UPDATE NOW
+'========================================================
+
+Sub UpdateNow
+
+    document.getElementById("updateAvailable").style.display = "none"
+
+    document.getElementById("updateInstalling").style.display = "block"
+
+    document.getElementById("updateText").innerHTML = _
+        "DOWNLOADING UPDATE FROM SJ SERVER..."
+
+    window.setTimeout "PerformUpdate", 300
+
+End Sub
+
+
+'========================================================
+' PERFORM GITHUB UPDATE
+'========================================================
+
+Sub PerformUpdate
+
+    Dim errorText
+    Dim downloaded
+    Dim folderCreated
+
+    downloaded = False
+
+    errorText = ""
+
+
+    On Error Resume Next
+
+    '----------------------------------------------------
+    ' Create temporary update folder
+    '----------------------------------------------------
+
+    If Not fso.FolderExists(updateFolder) Then
+
+        fso.CreateFolder updateFolder
+
+    End If
+
+
+    If Err.Number <> 0 Then
+
+        errorText = Err.Description
+
+        Err.Clear
+
+    End If
+
+
+    On Error GoTo 0
+
+
+    If errorText <> "" Then
+
+        UpdateInstallError errorText
+
+        Exit Sub
+
+    End If
+
+
+    '====================================================
+    ' DOWNLOAD LATEST HTA FROM GITHUB
+    '====================================================
+
+    document.getElementById("updateText").innerHTML = _
+        "DOWNLOADING JAIDENLAUNCHER.HTA..."
+
+
+    downloaded = _
+        DownloadFile( _
+            githubHTA, _
+            updateFile)
+
+
+    If downloaded = False Then
+
+        UpdateInstallError _
+            "Could not download JaidenLauncher.hta from GitHub."
+
+        Exit Sub
+
+    End If
+
+
+    '====================================================
+    ' VERIFY DOWNLOADED FILE
+    '====================================================
+
+    If Not fso.FileExists(updateFile) Then
+
+        UpdateInstallError _
+            "Downloaded update file was not found."
+
+        Exit Sub
+
+    End If
+
+
+    If fso.GetFile(updateFile).Size < 100 Then
+
+        UpdateInstallError _
+            "Downloaded launcher file appears to be invalid."
+
+        Exit Sub
+
+    End If
+
+
+    '====================================================
+    ' DOWNLOAD VERSION.TXT
+    '====================================================
+
+    document.getElementById("updateText").innerHTML = _
+        "DOWNLOADING VERSION INFORMATION..."
+
+
+    DownloadFile _
+        githubVersion, _
+        updateVersionFile
+
+
+    '====================================================
+    ' DOWNLOAD WHAT'S NEW
+    '====================================================
+
+    document.getElementById("updateText").innerHTML = _
+        "DOWNLOADING WHAT'S NEW..."
+
+
+    DownloadFile _
+        githubWhatsNew, _
+        whatsNewFile
+
+
+    '====================================================
+    ' INSTALL
+    '====================================================
+
+    document.getElementById("updateText").innerHTML = _
+        "INSTALLING UPDATE..."
+
+
+    window.setTimeout "InstallDownloadedUpdate", 500
+
+End Sub
+
+
+'========================================================
+' INSTALL DOWNLOADED UPDATE
+'========================================================
+
+Sub InstallDownloadedUpdate
+
+    Dim tempInstall
+    Dim errorText
+    Dim success
+
+    success = False
+
+    errorText = ""
+
+
+    tempInstall = _
+        launcherPath & ".new"
+
+
+    On Error Resume Next
+
+    Err.Clear
+
+
+    '----------------------------------------------------
+    ' Copy GitHub update to .new first.
+    ' This prevents a partial launcher replacement.
+    '----------------------------------------------------
+
+    If fso.FileExists(tempInstall) Then
+
+        fso.DeleteFile tempInstall, True
+
+    End If
+
+
+    fso.CopyFile _
+        updateFile, _
+        tempInstall, _
+        True
+
+
+    If Err.Number <> 0 Then
+
+        errorText = Err.Description
+
+        Err.Clear
+
+    End If
+
+
+    If errorText = "" Then
+
+        If Not fso.FileExists(tempInstall) Then
+
+            errorText = _
+                "The temporary update file could not be created."
+
+        End If
+
+    End If
+
+
+    '----------------------------------------------------
+    ' Create restart helper
+    '----------------------------------------------------
+
+    If errorText = "" Then
+
+        document.getElementById("updateText").innerHTML = _
+            "UPDATE DOWNLOADED SUCCESSFULLY"
+
+        document.getElementById("updateInstalling").style.display = "none"
+
+        document.getElementById("updateCompleted").style.display = "block"
+
+        document.getElementById("updateText").innerHTML = _
+            "UPDATE COMPLETED"
+
+        window.setTimeout "RestartLauncher", 2000
+
+        On Error GoTo 0
+
+        Exit Sub
+
+    End If
+
+
+    On Error GoTo 0
+
+
+    UpdateInstallError errorText
+
+End Sub
+
+
+'========================================================
+' UPDATE ERROR
+'========================================================
+
+Sub UpdateInstallError(message)
+
+    document.getElementById("updateInstalling").style.display = "none"
+
+    document.getElementById("updateCompleted").style.display = "none"
+
+    document.getElementById("updateText").innerHTML = _
+        "UPDATE FAILED" & _
+        "<br><br>" & _
+        HtmlEncode(message)
+
+    window.setTimeout "CloseUpdateAfterCheck", 5000
+
+End Sub
+
+
+'========================================================
+' UPDATE LATER
+'========================================================
+
+Sub UpdateLater
+
+    document.getElementById("updateOverlay").style.display = "none"
+
+End Sub
+
+
+'========================================================
+' RESTART LAUNCHER
+'
+' A temporary VBS waits for this HTA to close,
+' replaces the old launcher with the downloaded one,
+' then starts the new launcher.
+'========================================================
+
+Sub RestartLauncher
+
+    Dim tempVbs
+    Dim ts
+    Dim vbsCode
+    Dim newLauncher
+    Dim newFile
+
+    newLauncher = launcherPath
+
+    newFile = launcherPath & ".new"
+
+
+    tempVbs = _
+        shell.ExpandEnvironmentStrings("%TEMP%") & _
+        "\JaidenGamingRestart.vbs"
+
+
+    On Error Resume Next
+
+
+    If fso.FileExists(restartFlagFile) Then
+
+        fso.DeleteFile restartFlagFile, True
+
+    End If
+
+
+    '----------------------------------------------------
+    ' Flag is not required for update detection anymore,
+    ' but retained as a restart marker.
+    '----------------------------------------------------
+
+    fso.CreateTextFile restartFlagFile, True
+
+
+    On Error GoTo 0
+
+
+    '====================================================
+    ' CREATE VBS RESTARTER
+    '====================================================
+
+    vbsCode = ""
+
+    vbsCode = vbsCode & _
+        "Set fso = CreateObject(""Scripting.FileSystemObject"")" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "Set sh = CreateObject(""WScript.Shell"")" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "WScript.Sleep 2500" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "On Error Resume Next" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "If fso.FileExists(""" & newLauncher & """) Then" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "fso.DeleteFile """ & newLauncher & """, True" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "End If" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "WScript.Sleep 500" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "fso.MoveFile """ & newFile & """, """ & newLauncher & """" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "WScript.Sleep 1000" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "sh.Run ""mshta.exe "" & Chr(34) & """ & _
+        newLauncher & """ & Chr(34), 1, False" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "WScript.Sleep 5000" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "If fso.FileExists(WScript.ScriptFullName) Then" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "fso.DeleteFile WScript.ScriptFullName, True" & vbCrLf
+
+    vbsCode = vbsCode & _
+        "End If" & vbCrLf
+
+
+    Set ts = fso.CreateTextFile(tempVbs, True)
+
+    ts.Write vbsCode
+
+    ts.Close
+
+
+    shell.Run _
+        "wscript.exe """ & tempVbs & """", _
+        0, _
+        False
+
+
+    window.close
+
+End Sub
+
+
+'========================================================
+' STATUS
+'========================================================
+
+Sub CheckStatus
+
+    If fso.FileExists(gtaExe) Then
+
+        document.getElementById("gtaStatus").innerHTML = _
+            "<span class='ready'>READY</span>"
+
+    Else
+
+        document.getElementById("gtaStatus").innerHTML = _
+            "<span class='error'>NOT FOUND</span>"
+
+    End If
+
+
+    If fso.FileExists(rageExe) Then
+
+        document.getElementById("sjStatus").innerHTML = _
+            "<span class='ready'>READY</span>"
+
+    Else
+
+        document.getElementById("sjStatus").innerHTML = _
+            "<span class='error'>NOT FOUND</span>"
+
+    End If
+
+End Sub
+
+
+'========================================================
+' PLAY GAME
+'========================================================
+
+Sub PlayGame
+
+    If Not fso.FileExists(gtaExe) Then
+
+        MsgBox _
+            "GTA V was not found." & vbCrLf & vbCrLf & _
+            gtaExe, _
+            vbCritical, _
+            "JAIDEN GAMING"
+
+        Exit Sub
+
+    End If
+
+
+    If Not fso.FileExists(rageExe) Then
+
+        MsgBox _
+            "SJ Gaming component was not found." & _
+            vbCrLf & vbCrLf & rageExe, _
+            vbCritical, _
+            "JAIDEN GAMING"
+
+        Exit Sub
+
+    End If
+
+
+    document.getElementById("playButton").disabled = True
+
+    document.getElementById("loadingScreen").style.display = "block"
+
+    document.getElementById("loadingStatus").innerHTML = _
+        "STARTING GRAND THEFT AUTO V"
+
+
+    shell.CurrentDirectory = gameFolder
+
+    shell.Run """" & gtaExe & """", 1, False
+
+    window.setTimeout "StartSJGaming", 10000
+
+End Sub
+
+
+Sub PlayGameVI
+
+    document.getElementById("comingSoonOverlay").style.display = "block"
+
+End Sub
+
+
+Sub CloseComingSoon
+
+    document.getElementById("comingSoonOverlay").style.display = "none"
+
+End Sub
+
+
+Sub StartSJGaming
+
+    document.getElementById("loadingStatus").innerHTML = _
+        "STARTING SJ GAMING"
+
+    shell.CurrentDirectory = gameFolder
+
+    shell.Run """" & rageExe & """", 1, False
+
+    window.setTimeout "LaunchComplete", 1500
+
+End Sub
+
+
+Sub LaunchComplete
+
+    document.getElementById("loadingStatus").innerHTML = _
+        "LAUNCH COMPLETE"
+
+    window.setTimeout "CloseLauncher", 1000
+
+End Sub
+
+
+Sub CloseLauncher
+
+    window.close
+
+End Sub
+
+
+'========================================================
+' GAME FOLDER
+'========================================================
+
+Sub OpenGameFolder
+
+    If fso.FolderExists(gameFolder) Then
+
+        shell.Run _
+            "explorer.exe """ & gameFolder & """", _
+            1, _
+            False
+
+    Else
+
+        MsgBox _
+            "Game folder was not found." & _
+            vbCrLf & vbCrLf & gameFolder, _
+            vbCritical, _
+            "JAIDEN GAMING"
+
+    End If
+
+End Sub
+
+
+'========================================================
+' SETTINGS
+'========================================================
+
+Sub OpenSettings
+
+    If settingsLocked = True Then
+
+        document.getElementById("lockOverlay").style.display = "block"
+
+        Exit Sub
+
+    End If
+
+
+    document.getElementById("loginOverlay").style.display = "block"
+
+    document.getElementById("loginID").value = loginIDPrefix
+
+    document.getElementById("loginPassword").value = passwordPrefix
+
+    document.getElementById("loginError").style.display = "none"
+
+    window.setTimeout "FocusLogin", 100
+
+End Sub
+
+
+Sub FocusLogin
+
+    document.getElementById("loginID").focus
+
+End Sub
+
+
+Sub ProtectLoginID
+
+    Dim box
+    Dim value
+
+    Set box = document.getElementById("loginID")
+
+    value = box.value
+
+
+    If Len(value) < Len(loginIDPrefix) Then
+
+        LockSecurity
+
+        Exit Sub
+
+    End If
+
+
+    If Left(value, Len(loginIDPrefix)) <> loginIDPrefix Then
+
+        LockSecurity
+
+        Exit Sub
+
+    End If
+
+End Sub
+
+
+Sub ProtectPassword
+
+    Dim box
+    Dim value
+
+    Set box = document.getElementById("loginPassword")
+
+    value = box.value
+
+
+    If Len(value) < Len(passwordPrefix) Then
+
+        LockSecurity
+
+        Exit Sub
+
+    End If
+
+
+    If Left(value, Len(passwordPrefix)) <> passwordPrefix Then
+
+        LockSecurity
+
+        Exit Sub
+
+    End If
+
+End Sub
+
+
+Sub LockSecurity
+
+    settingsLocked = True
+
+    document.getElementById("loginOverlay").style.display = "none"
+
+    document.getElementById("lockOverlay").style.display = "block"
+
+End Sub
+
+
+Sub AdminLogin
+
+    Dim enteredID
+    Dim enteredPassword
+
+    If settingsLocked = True Then Exit Sub
+
+    ProtectLoginID
+
+    If settingsLocked = True Then Exit Sub
+
+    ProtectPassword
+
+    If settingsLocked = True Then Exit Sub
+
+
+    enteredID = _
+        document.getElementById("loginID").value
+
+    enteredPassword = _
+        document.getElementById("loginPassword").value
+
+
+    If UCase(Trim(enteredID)) = _
+       UCase(adminID) _
+       And enteredPassword = adminPassword Then
+
+
+        failedAttempts = 0
+
+        document.getElementById("loginOverlay").style.display = "none"
+
+
+        If fso.FileExists(launcherPath) Then
+
+            shell.Run _
+                "notepad.exe """ & launcherPath & """", _
+                1, _
+                False
+
+        Else
+
+            MsgBox _
+                "JaidenLauncher.hta was not found." & _
+                vbCrLf & vbCrLf & _
+                launcherPath, _
+                vbCritical, _
+                "JAIDEN GAMING"
+
+        End If
+
+        Exit Sub
+
+    End If
+
+
+    failedAttempts = failedAttempts + 1
+
+    document.getElementById("loginError").style.display = "block"
+
+    document.getElementById("loginError").innerHTML = _
+        "ACCESS DENIED - INVALID LOGIN ID OR PASSWORD"
+
+    document.getElementById("loginPassword").value = passwordPrefix
+
+
+    If failedAttempts >= 3 Then
+
+        settingsLocked = True
+
+        document.getElementById("loginOverlay").style.display = "none"
+
+        document.getElementById("lockOverlay").style.display = "block"
+
+        Exit Sub
+
+    End If
+
+
+    document.getElementById("loginID").focus
+
+End Sub
+
+
+Sub CancelLogin
+
+    document.getElementById("loginOverlay").style.display = "none"
+
+End Sub
+
+
+Sub CloseSettings
+
+    document.getElementById("settingsOverlay").style.display = "none"
+
+End Sub
+
+
+Sub CloseLockScreen
+
+    document.getElementById("lockOverlay").style.display = "none"
+
+End Sub
+
+
+'========================================================
+' ABOUT
+'========================================================
+
+Sub AboutLauncher
+
+    MsgBox _
+        "JAIDEN GAMING DASHBOARD" & vbCrLf & vbCrLf & _
+        "Version " & launcherVersion & vbCrLf & _
+        "GTA V + SJ Gaming Launcher" & vbCrLf & vbCrLf & _
+        "Developed By SJ Gaming" & vbCrLf & _
+        "Designed & Created By SJ Gaming" & vbCrLf & _
+        "Ideas & Concept By SJ Gaming", _
+        vbInformation, _
+        "About JAIDEN GAMING"
+
+End Sub
+
+
+'========================================================
+' EXIT
+'========================================================
+
+Sub ExitGame
+
+    window.close
+
+End Sub
+
+
+'========================================================
+' VERSION DISPLAY
+'========================================================
+
+Sub SetVersionDisplay
+
+    document.getElementById("footerVersion").innerHTML = _
+        launcherVersion
+
+    document.getElementById("settingsVersion").innerHTML = _
+        launcherVersion
+
+End Sub
+
+</script>
+
+</head>
+
+
+<body>
+
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+
+    <div class="brand">
+        JAIDEN
+        <span class="brandSub">GAMING</span>
+    </div>
+
+    <div class="userArea">
+
+        <div class="userName">
+            JAIDEN
+        </div>
+
+        <div class="online">
+            ONLINE
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+    <div class="menuHeader">
+        NAVIGATION
+    </div>
+
+
+    <button class="menuButton menuActive">
+        DASHBOARD
+    </button>
+
+
+    <button class="menuButton"
+            onclick="OpenGameFolder">
+
+        GAME FOLDER
+
+    </button>
+
+
+    <button class="menuButton"
+            onclick="CheckForUpdates">
+
+        UPDATES
+
+    </button>
+
+
+    <div class="menuLine"></div>
+
+
+    <div class="menuHeader">
+        SYSTEM
+    </div>
+
+
+    <button class="menuButton"
+            onclick="OpenSettings">
+
+        SETTINGS
+
+    </button>
+
+
+    <button class="menuButton"
+            onclick="AboutLauncher">
+
+        ABOUT
+
+    </button>
+
+
+    <button class="exitButton"
+            onclick="ExitGame">
+
+        EXIT LAUNCHER
+
+    </button>
+
+</div>
+
+
+<!-- MAIN CONTENT -->
+
+<div class="content">
+
+    <div class="smallTitle">
+        JAIDEN GAMING / DASHBOARD
+    </div>
+
+
+    <div class="mainTitle">
+        GAMING <span>CENTER</span>
+    </div>
+
+
+    <div class="gameCard">
+
+        <div class="gameLabel">
+            AVAILABLE GAME
+        </div>
+
+
+        <div class="gameName">
+            GRAND THEFT AUTO V
+        </div>
+
+
+        <div class="gameDescription">
+            Roleplay launcher with SJ Gaming
+        </div>
+
+
+        <button id="playButton"
+                class="playButton"
+                onclick="PlayGame">
+
+            PLAY GAME
+
+        </button>
+
+    </div>
+
+
+    <div class="gameCard"
+         style="margin-top: 16px;">
+
+        <div class="gameLabel">
+            UPCOMING GAME
+        </div>
+
+
+        <div class="gameName">
+            GRAND THEFT AUTO VI
+        </div>
+
+
+        <div class="gameDescription">
+            Coming soon on SJ Gaming
+        </div>
+
+
+        <button id="playButtonVI"
+                class="playButton"
+                onclick="PlayGameVI">
+
+            PLAY GAME
+
+        </button>
+
+    </div>
+
+
+    <!-- STATUS -->
+
+    <div class="statusPanel">
+
+        <div class="statusHeader">
+            SYSTEM STATUS
+        </div>
+
+
+        <div class="statusRow">
+
+            <span class="statusName">
+                GRAND THEFT AUTO V
+            </span>
+
+
+            <span id="gtaStatus">
+                CHECKING...
+            </span>
+
+        </div>
+
+
+        <div class="statusRow">
+
+            <span class="statusName">
+                SJ GAMING
+            </span>
+
+
+            <span id="sjStatus">
+                CHECKING...
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <!-- INFO -->
+
+    <div class="infoContainer">
+
+        <div class="infoCard">
+
+            <div class="infoTitle">
+                DEVELOPED BY
+            </div>
+
+
+            <div class="infoValue">
+                SJ GAMING
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="footer">
+
+        JAIDEN GAMING DASHBOARD -
+        DEVELOPED BY SJ GAMING -
+        VERSION <span id="footerVersion">7.3</span>
+
+    </div>
+
+</div>
+
+
+<!-- COMING SOON -->
+
+<div id="comingSoonOverlay"
+     class="overlay">
+
+    <div class="comingSoonBox">
+
+        <div class="comingSoonBrand">
+            JAIDEN GAMING
+        </div>
+
+
+        <div class="comingSoonTitle">
+            COMING SOON
+        </div>
+
+
+        <div class="comingSoonText">
+            Grand Theft Auto VI is coming soon.
+        </div>
+
+
+        <button class="comingSoonOkButton"
+                onclick="CloseComingSoon">
+
+            OK
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- GAME LOADING -->
+
+<div id="loadingScreen"
+     class="overlay">
+
+    <div class="updateBox">
+
+        <div class="updateBrand">
+            JAIDEN GAMING
+        </div>
+
+
+        <div class="updateTitle">
+            Enjoy The Game Jaiden!
+        </div>
+
+
+        <div class="updateText">
+            Please wait, the game is loading...
+        </div>
+
+
+        <div class="updateAnimation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+
+        <div id="loadingStatus"
+             style="color:#00ff88;font-size:11px;margin-top:10px;">
+
+            PREPARING GAME...
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- UPDATE CENTER -->
+
+<div id="updateOverlay"
+     class="overlay">
+
+    <div class="updateBox">
+
+        <div class="updateBrand">
+            JAIDEN GAMING
+        </div>
+
+
+        <div class="updateTitle">
+            UPDATE CENTER
+        </div>
+
+
+        <div id="updateText"
+             class="updateText">
+
+            Checking GitHub for updates...
+
+        </div>
+
+
+        <div id="updateChecking"
+             class="updateAnimation">
+
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+
+        </div>
+
+
+        <div id="updateAvailable"
+             style="display:none;">
+
+            <div style="
+                color:#00ff88;
+                font-size:18px;
+                font-weight:bold;
+                margin-bottom:5px;">
+
+                NEW VERSION AVAILABLE
+
+            </div>
+
+
+            <div class="whatsNewBox">
+
+                <div class="whatsNewHeader">
+                    WHAT'S NEW
+                </div>
+
+
+                <div id="whatsNewContent"
+                     class="whatsNewContent">
+
+                    <div>
+                        <span class="whatsNewBullet">+</span>
+                        Loading changes from GitHub...
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <button class="updateButton updateNow"
+                    onclick="UpdateNow">
+
+                UPDATE NOW
+
+            </button>
+
+
+            <button class="updateButton updateLater"
+                    onclick="UpdateLater">
+
+                UPDATE LATER
+
+            </button>
+
+        </div>
+
+
+        <div id="updateInstalling"
+             style="display:none;">
+
+            <div class="updateAnimation">
+
+                <span></span>
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </div>
+
+
+            <div style="
+                color:#00ff88;
+                font-size:18px;
+                font-weight:bold;">
+
+                INSTALLING UPDATE...
+
+            </div>
+
+
+            <div style="
+                color:#777777;
+                font-size:11px;
+                margin-top:12px;">
+
+                Downloading from SJ Server...
+
+            </div>
+
+        </div>
+
+
+        <div id="updateCompleted"
+             style="display:none;">
+
+            <div style="
+                color:#00ff88;
+                font-size:20px;
+                font-weight:bold;
+                letter-spacing:2px;">
+
+                UPDATE COMPLETED
+
+            </div>
+
+
+            <div style="
+                color:#777777;
+                font-size:11px;
+                margin-top:12px;">
+
+                Restarting JAIDEN GAMING...
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- LOGIN -->
+
+<div id="loginOverlay"
+     class="overlay">
+
+    <div class="loginBox">
+
+        <div class="loginBrand">
+            JAIDEN GAMING SECURITY
+        </div>
+
+
+        <div class="loginTitle">
+            ADMIN ACCESS
+        </div>
+
+
+        <div class="loginDescription">
+            Administrator authentication is required
+            to access Settings.
+        </div>
+
+
+        <label class="inputLabel">
+            LOGIN ID
+        </label>
+
+
+        <input
+            id="loginID"
+            class="loginInput"
+            type="text"
+            autocomplete="off"
+            spellcheck="false"
+            maxlength="50"
+            value="1111111111111111111111"
+            onkeyup="ProtectLoginID"
+            onkeydown="ProtectLoginID">
+
+
+        <label class="inputLabel">
+            PASSWORD
+        </label>
+
+
+        <input
+            id="loginPassword"
+            class="loginInput"
+            type="password"
+            autocomplete="off"
+            maxlength="50"
+            value="11111111111111111111"
+            onkeyup="ProtectPassword"
+            onkeydown="ProtectPassword">
+
+
+        <button class="loginButton"
+                onclick="AdminLogin">
+
+            LOGIN
+
+        </button>
+
+
+        <button class="cancelButton"
+                onclick="CancelLogin">
+
+            CANCEL
+
+        </button>
+
+
+        <div id="loginError"
+             class="loginError">
+
+            ACCESS DENIED
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SECURITY LOCK -->
+
+<div id="lockOverlay"
+     class="overlay">
+
+    <div class="lockBox">
+
+        <div class="lockBrand">
+            JAIDEN GAMING SECURITY
+        </div>
+
+
+        <div class="lockTitle">
+            ADMIN ACCESS LOCKED
+        </div>
+
+
+        <div class="lockMessage">
+
+            End to End Encryption Data Protection Activated
+
+            <br><br>
+
+            Contact Admin for unlock
+
+        </div>
+
+
+        <div class="lockSub">
+            Maximum login attempts exceeded.
+        </div>
+
+
+        <button class="closeSettings"
+                onclick="CloseLockScreen">
+
+            CLOSE
+
+        </button>
+
+    </div>
+
+</div>
+
+
+<!-- SETTINGS -->
+
+<div id="settingsOverlay"
+     class="overlay">
+
+    <div class="settingsBox">
+
+        <div class="settingsTitle">
+            JAIDEN GAMING SETTINGS
+        </div>
+
+
+        <div class="settingRow">
+
+            <span class="settingName">
+                GAME
+            </span>
+
+
+            <span class="settingValue">
+                GRAND THEFT AUTO V
+            </span>
+
+        </div>
+
+
+        <div class="settingRow">
+
+            <span class="settingName">
+                SJ GAMING
+            </span>
+
+
+            <span class="settingValue">
+                ENABLED
+            </span>
+
+        </div>
+
+
+        <div class="settingRow">
+
+            <span class="settingName">
+                LAUNCH DELAY
+            </span>
+
+
+            <span class="settingValue">
+                10 SECONDS
+            </span>
+
+        </div>
+
+
+        <div class="settingRow">
+
+            <span class="settingName">
+                LAUNCHER VERSION
+            </span>
+
+
+            <span id="settingsVersion"
+                  class="settingValue">
+
+                7.3
+
+            </span>
+
+        </div>
+
+
+        <button class="closeSettings"
+                onclick="CloseSettings">
+
+            CLOSE SETTINGS
+
+        </button>
+
+    </div>
+
+</div>
+
+
+</body>
+</html>
+.userArea {
+    position: absolute;
+    right: 25px;
+    top: 15px;
+    text-align: right;
+}
+
+.userName {
+    color: white;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.online {
+    color: #00ff88;
+    font-size: 10px;
+    margin-top: 5px;
+    letter-spacing: 1px;
+}
+
+.sidebar {
+    position: absolute;
+    left: 0;
+    top: 70px;
+    bottom: 0;
+    width: 205px;
+    background: #0a0e0c;
+    border-right: 1px solid #1b2b23;
+    padding-top: 20px;
+}
+
+.menuHeader {
+    color: #555555;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    height: 16px;
+    line-height: 16px;
+    margin-left: 20px;
+    margin-bottom: 10px;
+}
+
+.menuButton {
+    display: block;
+    width: 165px;
+    height: 42px;
+    margin: 6px auto;
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    color: #999999;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 16px;
+    cursor: pointer;
+}
+
+.menuButton:hover {
+    background: #112019;
+    border-color: #20553b;
+    color: #00ff88;
+}
+
+.menuActive {
+    background: #10251a;
+    border-color: #17623e;
+    color: #00ff88;
+}
+
+.menuLine {
+    height: 1px;
+    background: #17211c;
+    width: 165px;
+    margin: 18px auto;
+}
+
+.exitButton {
+    display: block;
+    width: 165px;
+    height: 42px;
+    margin: 6px auto;
+    background: #241010;
+    border: 1px solid #512222;
+    border-radius: 5px;
+    color: #ff5555;
+    font-size: 12px;
+    font-weight: bold;
+    text-align: left;
+    padding-left: 16px;
+    cursor: pointer;
+}
+
+.exitButton:hover {
+    background: #401414;
+    border-color: #8b3030;
+}
+
+.content {
+    position: absolute;
+    left: 205px;
+    right: 0;
+    top: 70px;
+    bottom: 0;
+    padding: 28px;
     overflow: hidden;
 }
 
