@@ -12,6 +12,7 @@
     SINGLEINSTANCE="yes"
     SYSMENU="yes"
     SCROLL="yes"
+    INNERBORDER="no"
     WINDOWSTATE="normal"
     MINIMIZEBUTTON="yes"
     MAXIMIZEBUTTON="yes"
@@ -19,300 +20,709 @@
 
 <style type="text/css">
 
+/* ============================================================
+   JAIDEN GAMING - PREMIUM UI
+
+   PART 1 : base layout. Plain CSS that the classic HTA engine
+            understands (no gradients, no rounded corners).
+   PART 2 : extras at the very bottom. Only modern engines use
+            them, the classic engine simply skips them.
+   ============================================================ */
+
 html, body {
     margin: 0;
     padding: 0;
     width: 100%;
     height: 100%;
-    background: #070a09;
-    color: white;
-    font-family: Arial, Helvetica, sans-serif;
+    background: #060908;
+    color: #e9f2ed;
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 13px;
     overflow: hidden;
 }
 
-- {
+* {
     box-sizing: border-box;
 }
+
+table, td {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+    font-size: 13px;
+    color: #e9f2ed;
+}
+
+button, input {
+    font-family: "Segoe UI", Arial, Helvetica, sans-serif;
+}
+
+/* thin bars and lines: stop old engines from adding extra height */
+.topAccent, .titleBar, .menuLine, .modalLine,
+.cTL1, .cTL2, .cBR1, .cBR2 {
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+}
+
+.clr {
+    clear: both;
+    height: 0;
+    font-size: 0;
+    line-height: 0;
+    overflow: hidden;
+}
+
+
+/* ------------------------------------------------------------
+   TOP BAR
+   ------------------------------------------------------------ */
 
 .topbar {
     position: absolute;
     left: 0;
     right: 0;
     top: 0;
-    height: 70px;
-    background: #0c110f;
-    border-bottom: 1px solid #203128;
+    height: 64px;
+    background: #0a100d;
+    border-bottom: 1px solid #17261d;
+}
+
+.topAccent {
+    position: absolute;
+    left: 0;
+    bottom: -1px;
+    width: 220px;
+    height: 2px;
+    background: #00ff88;
+}
+
+.logoMark {
+    position: absolute;
+    left: 24px;
+    top: 14px;
+    width: 36px;
+    height: 36px;
+    line-height: 36px;
+    text-align: center;
+    background: #00ff88;
+    color: #04130b;
+    font-size: 21px;
+    font-weight: bold;
 }
 
 .brand {
     position: absolute;
-    left: 25px;
-    top: 12px;
+    left: 74px;
+    top: 11px;
     color: #00ff88;
-    font-size: 25px;
+    font-size: 21px;
     font-weight: bold;
-    letter-spacing: 3px;
+    letter-spacing: 4px;
+    line-height: 24px;
+    white-space: nowrap;
 }
 
 .brandSub {
-    color: white;
-    font-size: 16px;
-    letter-spacing: 2px;
+    color: #ffffff;
+    font-size: 21px;
+    font-weight: normal;
+    letter-spacing: 4px;
     margin-left: 8px;
-    vertical-align: middle;
+}
+
+.brandTag {
+    position: absolute;
+    left: 75px;
+    top: 37px;
+    color: #5c6d64;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    white-space: nowrap;
+}
+
+.wifiBox {
+    position: absolute;
+    right: 196px;
+    top: 10px;
+    width: 96px;
+    height: 44px;
+    text-align: center;
+    border-right: 1px solid #17261d;
+}
+
+.wifiBars {
+    display: block;
+    height: 20px;
+    line-height: 20px;
+    font-size: 0;
+    margin-top: 3px;
+    padding-right: 8px;
+}
+
+.wb {
+    display: inline-block;
+    width: 5px;
+    margin: 0 1px;
+    background: #26332c;
+    vertical-align: bottom;
+}
+
+.wb1 { height: 6px; }
+.wb2 { height: 10px; }
+.wb3 { height: 14px; }
+.wb4 { height: 18px; }
+
+.wifiText {
+    margin-top: 4px;
+    padding-right: 8px;
+    color: #66776e;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
 }
 
 .userArea {
     position: absolute;
-    right: 25px;
-    top: 15px;
+    right: 26px;
+    top: 11px;
+    width: 200px;
+    height: 42px;
+}
+
+.avatar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    width: 42px;
+    height: 42px;
+    line-height: 40px;
+    text-align: center;
+    background: #0f1d16;
+    border: 1px solid #1f6b46;
+    color: #00ff88;
+    font-size: 17px;
+    font-weight: bold;
+}
+
+.userText {
+    position: absolute;
+    right: 54px;
+    top: 5px;
     text-align: right;
+    white-space: nowrap;
 }
 
 .userName {
-    color: white;
-    font-size: 14px;
+    color: #ffffff;
+    font-size: 13px;
     font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .online {
     color: #00ff88;
     font-size: 10px;
-    margin-top: 5px;
-    letter-spacing: 1px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-top: 4px;
 }
+
+.onlineDot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-right: 7px;
+    background: #00ff88;
+}
+
+
+/* ------------------------------------------------------------
+   SIDEBAR
+   ------------------------------------------------------------ */
 
 .sidebar {
     position: absolute;
     left: 0;
-    top: 70px;
+    top: 64px;
     bottom: 0;
-    width: 205px;
-    background: #0a0e0c;
-    border-right: 1px solid #1b2b23;
-    padding-top: 20px;
+    width: 220px;
+    background: #080d0b;
+    border-right: 1px solid #16241c;
+    padding-top: 8px;
 }
 
 .menuHeader {
-    color: #555555;
+    color: #5c6d64;
     font-size: 10px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 4px;
     height: 16px;
     line-height: 16px;
-    margin-left: 20px;
-    margin-bottom: 10px;
+    margin: 22px 0 8px 26px;
 }
 
 .menuButton {
     display: block;
-    width: 165px;
-    height: 42px;
-    margin: 6px auto;
-    background: transparent;
-    border: 1px solid transparent;
-    border-radius: 5px;
-    color: #999999;
+    width: 192px;
+    height: 38px;
+    margin: 2px 14px;
+    background: #080d0b;
+    border: 1px solid #080d0b;
+    border-left: 3px solid #080d0b;
+    color: #8a9a91;
     font-size: 12px;
     font-weight: bold;
+    letter-spacing: 2px;
     text-align: left;
-    padding-left: 16px;
+    padding: 0 0 0 16px;
     cursor: pointer;
 }
 
 .menuButton:hover {
-    background: #112019;
-    border-color: #20553b;
+    background: #0e1a14;
+    border-color: #14281d;
+    border-left-color: #00ff88;
     color: #00ff88;
 }
 
 .menuActive {
-    background: #10251a;
-    border-color: #17623e;
+    background: #0e1f17;
+    border-color: #14281d;
+    border-left-color: #00ff88;
+    color: #00ff88;
+}
+
+.menuOn {
     color: #00ff88;
 }
 
 .menuLine {
     height: 1px;
-    background: #17211c;
-    width: 165px;
-    margin: 18px auto;
+    background: #14221a;
+    margin: 16px 20px 0 20px;
 }
 
 .exitButton {
-    display: block;
-    width: 165px;
+    position: absolute;
+    left: 14px;
+    bottom: 22px;
+    width: 192px;
     height: 42px;
-    margin: 6px auto;
-    background: #241010;
-    border: 1px solid #512222;
-    border-radius: 5px;
-    color: #ff5555;
+    background: #190d0d;
+    border: 1px solid #3f1d1d;
+    border-left: 3px solid #ff4d4d;
+    color: #ff6b6b;
     font-size: 12px;
     font-weight: bold;
+    letter-spacing: 2px;
     text-align: left;
-    padding-left: 16px;
+    padding: 0 0 0 16px;
     cursor: pointer;
 }
 
 .exitButton:hover {
-    background: #401414;
-    border-color: #8b3030;
+    background: #2a1212;
+    border-color: #6b2a2a;
+    border-left-color: #ff4d4d;
+    color: #ff9090;
 }
+
+
+/* ------------------------------------------------------------
+   MAIN CONTENT
+   ------------------------------------------------------------ */
 
 .content {
     position: absolute;
-    left: 205px;
+    left: 220px;
     right: 0;
-    top: 70px;
+    top: 64px;
     bottom: 0;
-    padding: 28px;
     overflow-y: auto;
+    overflow-x: hidden;
+    background: #060908;
+    scrollbar-base-color: #0f1a14;
+    scrollbar-face-color: #1a2a21;
+    scrollbar-track-color: #080d0b;
+    scrollbar-arrow-color: #00ff88;
+    scrollbar-shadow-color: #1a2a21;
+    scrollbar-highlight-color: #1a2a21;
+    scrollbar-3dlight-color: #1a2a21;
+    scrollbar-darkshadow-color: #080d0b;
+}
+
+.page {
+    margin: 0 34px;
+    padding: 28px 0 18px 0;
 }
 
 .smallTitle {
-    color: #666666;
+    color: #5c6d64;
     font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 7px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
 }
 
 .mainTitle {
-    color: white;
-    font-size: 27px;
+    color: #ffffff;
+    font-size: 30px;
     font-weight: bold;
-    margin-bottom: 24px;
+    letter-spacing: 3px;
+    margin-bottom: 12px;
 }
 
 .mainTitle span {
     color: #00ff88;
 }
 
-.gameCard {
+.titleBar {
+    width: 56px;
+    height: 3px;
+    background: #00ff88;
+    margin-bottom: 24px;
+}
+
+.sectionLabel {
+    color: #66776e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin: 24px 0 10px 0;
+}
+
+
+/* ------------------------------------------------------------
+   GAME CARDS
+   ------------------------------------------------------------ */
+
+.heroCard {
     position: relative;
-    width: 96%;
-    height: 205px;
-    background: #0d1411;
-    border: 1px solid #1e3529;
-    border-radius: 8px;
-    padding: 25px;
+    padding: 26px 28px;
+    background: #0d1511;
+    border: 1px solid #1e3a2d;
+}
+
+.nextCard {
+    position: relative;
+    padding: 20px 28px;
+    background: #0a100d;
+    border: 1px solid #1a2a21;
+}
+
+.cTL1 { position: absolute; left: 0; top: 0; width: 18px; height: 2px; background: #00ff88; }
+.cTL2 { position: absolute; left: 0; top: 0; width: 2px; height: 18px; background: #00ff88; }
+.cBR1 { position: absolute; right: 0; bottom: 0; width: 18px; height: 2px; background: #00ff88; }
+.cBR2 { position: absolute; right: 0; bottom: 0; width: 2px; height: 18px; background: #00ff88; }
+
+.cover {
+    float: left;
+    position: relative;
+    width: 140px;
+    height: 188px;
+    background: #07120c;
+    border: 1px solid #1f6b46;
+}
+
+.coverTop {
+    position: absolute;
+    left: 0;
+    top: 18px;
+    width: 100%;
+    text-align: center;
+    color: #7fa592;
+    font-size: 8px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    white-space: nowrap;
+}
+
+.coverV {
+    position: absolute;
+    left: 0;
+    top: 34px;
+    width: 100%;
+    text-align: center;
+    color: #00ff88;
+    font-size: 108px;
+    font-weight: bold;
+    line-height: 120px;
+}
+
+.coverBottom {
+    position: absolute;
+    left: 0;
+    bottom: 16px;
+    width: 100%;
+    text-align: center;
+    color: #00ff88;
+    font-size: 9px;
+    font-weight: bold;
+    letter-spacing: 4px;
+}
+
+.coverSmall {
+    float: left;
+    position: relative;
+    width: 96px;
+    height: 128px;
+    background: #0b0e0c;
+    border: 1px solid #3a3320;
+}
+
+.coverSmall .coverTop {
+    top: 16px;
+    font-size: 9px;
+    letter-spacing: 4px;
+    color: #7d7660;
+}
+
+.coverSmall .coverV {
+    top: 36px;
+    font-size: 46px;
+    line-height: 56px;
+    color: #d4ac4e;
+}
+
+.coverSmall .coverBottom {
+    bottom: 12px;
+    font-size: 8px;
+    letter-spacing: 3px;
+    color: #d4ac4e;
+}
+
+.heroBody {
+    margin-left: 172px;
+}
+
+.nextBody {
+    margin-left: 126px;
 }
 
 .gameLabel {
     color: #00ff88;
     font-size: 10px;
-    letter-spacing: 2px;
-    margin-bottom: 12px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
+}
+
+.gameLabelDim {
+    color: #d4ac4e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 4px;
+    margin-bottom: 8px;
 }
 
 .gameName {
-    color: white;
-    font-size: 25px;
+    color: #ffffff;
+    font-size: 28px;
     font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 34px;
+}
+
+.gameNameSmall {
+    color: #d9dfdb;
+    font-size: 22px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    line-height: 28px;
 }
 
 .gameDescription {
-    color: #777777;
-    font-size: 12px;
-    margin-top: 8px;
+    color: #8a9a91;
+    font-size: 13px;
+    margin-top: 6px;
+}
+
+.chips {
+    margin-top: 14px;
+}
+
+.chip {
+    display: inline-block;
+    margin: 0 8px 6px 0;
+    padding: 4px 10px;
+    background: #0a1a12;
+    border: 1px solid #234c38;
+    color: #7fe8b2;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.chipGold {
+    display: inline-block;
+    margin: 0 8px 6px 0;
+    padding: 4px 10px;
+    background: #17130a;
+    border: 1px solid #4a3d1c;
+    color: #d4ac4e;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.playRow {
+    margin-top: 12px;
 }
 
 .playButton {
-    position: absolute;
-    right: 25px;
-    top: 83px;
-    width: 210px;
-    height: 60px;
-    background: #00c853;
-    border: none;
-    border-radius: 7px;
-    color: white;
-    font-size: 17px;
+    width: 220px;
+    height: 56px;
+    background: #00d96a;
+    border: 0;
+    border-bottom: 3px solid #00a050;
+    color: #03130a;
+    font-size: 15px;
     font-weight: bold;
+    letter-spacing: 3px;
     cursor: pointer;
 }
 
 .playButton:hover {
-    background: #00e866;
+    background: #1fff8a;
 }
 
-.statusPanel {
-    width: 96%;
-    height: 165px;
-    margin-top: 20px;
-    background: #0a0f0c;
-    border: 1px solid #19291f;
-    border-radius: 7px;
-}
-
-.statusHeader {
-    height: 42px;
-    padding: 15px 18px;
-    color: #666666;
+.playHint {
+    display: block;
+    margin-top: 12px;
+    color: #5c6d64;
     font-size: 10px;
     font-weight: bold;
     letter-spacing: 2px;
-    border-bottom: 1px solid #162019;
 }
 
-.statusRow {
-    height: 38px;
-    padding: 11px 18px;
-    font-size: 11px;
+.nextRow {
+    margin-top: 14px;
+}
+
+.nextButton {
+    width: 170px;
+    height: 40px;
+    background: #0f1411;
+    border: 1px solid #3a3320;
+    color: #d4ac4e;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.nextButton:hover {
+    background: #1a160b;
+    border-color: #d4ac4e;
+}
+
+
+/* ------------------------------------------------------------
+   STATUS + INFO TILES
+   ------------------------------------------------------------ */
+
+.grid {
+    width: 100%;
+    table-layout: fixed;
+    border-collapse: collapse;
+}
+
+.gridCell {
+    vertical-align: top;
+}
+
+.gridGap {
+    width: 14px;
+}
+
+.statusTile {
+    padding: 16px 20px;
+    background: #0a100d;
+    border: 1px solid #1a2a21;
+    border-left: 3px solid #1f6b46;
 }
 
 .statusName {
-    display: inline-block;
-    width: 220px;
-    color: #aaaaaa;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.statusSub {
+    color: #66776e;
+    font-size: 11px;
+    margin-top: 3px;
+}
+
+.statusValue {
+    margin-top: 12px;
+    color: #d4ac4e;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .ready {
+    display: inline-block;
+    padding: 4px 12px;
+    background: #0b2a1b;
+    border: 1px solid #1f6b46;
     color: #00ff88;
+    font-size: 11px;
     font-weight: bold;
+    letter-spacing: 2px;
 }
 
 .error {
-    color: #ff4444;
+    display: inline-block;
+    padding: 4px 12px;
+    background: #2a0e0e;
+    border: 1px solid #6b2323;
+    color: #ff5a5a;
+    font-size: 11px;
     font-weight: bold;
-}
-
-.infoContainer {
-    width: 96%;
-    margin-top: 20px;
+    letter-spacing: 2px;
 }
 
 .infoCard {
-    display: inline-block;
-    width: 30%;
-    height: 75px;
-    margin-right: 2%;
-    background: #0d1310;
-    border: 1px solid #19281f;
-    border-radius: 6px;
-    padding: 14px;
+    padding: 16px 20px;
+    background: #0a100d;
+    border: 1px solid #1a2a21;
+    border-top: 2px solid #1f6b46;
 }
 
 .infoTitle {
-    color: #555555;
+    color: #66776e;
     font-size: 9px;
-    letter-spacing: 1px;
+    font-weight: bold;
+    letter-spacing: 3px;
 }
 
 .infoValue {
     color: #00ff88;
-    font-size: 13px;
+    font-size: 14px;
     font-weight: bold;
+    letter-spacing: 1px;
     margin-top: 8px;
 }
 
 .footer {
-    margin-top: 22px;
-    padding-bottom: 15px;
-    color: #3f4944;
+    margin-top: 26px;
+    padding-top: 14px;
+    border-top: 1px solid #121c16;
+    color: #4a5a52;
     font-size: 9px;
-    letter-spacing: 1px;
+    font-weight: bold;
+    letter-spacing: 2px;
 }
+
+
+/* ------------------------------------------------------------
+   FULL SCREEN POPUPS (overlays)
+   The script only switches them between display:none / block.
+   ------------------------------------------------------------ */
 
 .overlay {
     display: none;
@@ -321,374 +731,208 @@ html, body {
     top: 0;
     width: 100%;
     height: 100%;
-    background: #070a09;
+    background: #050807;
     z-index: 1000;
+    overflow: auto;
+    scrollbar-base-color: #0f1a14;
+    scrollbar-face-color: #1a2a21;
+    scrollbar-track-color: #080d0b;
+    scrollbar-arrow-color: #00ff88;
 }
 
-.updateBox {
-    position: absolute;
-    width: 470px;
-    left: 50%;
-    top: 50%;
-    margin-left: -235px;
-    margin-top: -190px;
-    padding: 42px 35px;
+.ovTable {
+    width: 100%;
+    height: 100%;
+}
+
+.ovCell {
     text-align: center;
-    background: #0c1310;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
+    vertical-align: middle;
+    padding: 20px;
 }
 
-.updateBrand {
-    color: #00ff88;
-    font-size: 10px;
-    letter-spacing: 4px;
+.updateBox, .comingSoonBox, .loginBox, .lockBox, .settingsBox {
+    position: relative;
+    margin: 0 auto;
+    text-align: center;
+    background: #0b120f;
+    border: 1px solid #1e4733;
+    border-top: 3px solid #00ff88;
+    padding: 38px 38px 34px 38px;
+}
+
+.updateBox      { width: 500px; }
+.comingSoonBox  { width: 440px; }
+.loginBox       { width: 520px; }
+.settingsBox    { width: 560px; }
+
+.lockBox {
+    width: 520px;
+    border-color: #4a1d1d;
+    border-top-color: #ff3b3b;
+}
+
+.modalLine {
+    width: 44px;
+    height: 2px;
+    margin: 0 auto 22px auto;
+    background: #00ff88;
+}
+
+.lockBox .modalLine {
+    background: #ff3b3b;
+}
+
+.lockBox .lockTitle {
     margin-bottom: 20px;
 }
 
-.updateTitle {
-    color: white;
+.updateBrand, .comingSoonBrand, .loginBrand {
+    color: #00ff88;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 16px;
+}
+
+.lockBrand {
+    color: #ff4d4d;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 5px;
+    margin-bottom: 16px;
+}
+
+.updateTitle, .comingSoonTitle, .loginTitle, .lockTitle, .settingsTitle {
+    color: #ffffff;
     font-size: 24px;
     font-weight: bold;
+    letter-spacing: 2px;
     margin-bottom: 12px;
 }
 
-.updateText {
-    color: #888888;
+.settingsTitle {
+    color: #00ff88;
+    font-size: 20px;
+    margin-bottom: 22px;
+}
+
+.updateText, .comingSoonText, .loginDescription {
+    color: #8a9a91;
     font-size: 13px;
-    margin-bottom: 25px;
+    line-height: 1.7;
+    margin-bottom: 24px;
 }
 
 .updateAnimation {
-    width: 190px;
-    height: 35px;
-    margin: 0 auto 15px auto;
+    height: 30px;
+    margin-bottom: 14px;
+    text-align: center;
 }
 
 .updateAnimation span {
     display: inline-block;
     width: 10px;
     height: 10px;
-    margin: 12px 5px 0 5px;
+    margin: 10px 5px 0 5px;
     background: #00ff88;
-    border-radius: 50%;
 }
 
-.updateButton {
-    width: 175px;
-    height: 42px;
-    margin: 6px;
-    border-radius: 5px;
-    color: white;
-    font-weight: bold;
-    cursor: pointer;
-}
+.updateAnimation .d2 { background: #00b865; }
+.updateAnimation .d3 { background: #007a43; }
+.updateAnimation .d4 { background: #00492a; }
 
-.updateNow {
-    background: #00c853;
-    border: none;
-}
-
-.updateNow:hover {
-    background: #00e866;
-}
-
-.updateLater {
-    background: #242b27;
-    border: 1px solid #34443a;
-}
-
-.updateLater:hover {
-    background: #303b34;
-}
-
-.comingSoonBox {
-    position: absolute;
-    width: 440px;
-    left: 50%;
-    top: 50%;
-    margin-left: -220px;
-    margin-top: -135px;
-    padding: 38px 35px;
-    text-align: center;
-    background: #0c1310;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
-    box-shadow: 0 0 35px #003d20;
-}
-
-.comingSoonBrand {
-    color: #00ff88;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 16px;
-}
-
-.comingSoonTitle {
-    color: white;
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 10px;
-}
-
-.comingSoonText {
-    color: #888888;
-    font-size: 13px;
-    margin-bottom: 24px;
-}
-
-.comingSoonOkButton {
-    width: 160px;
-    height: 42px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.comingSoonOkButton:hover {
-    background: #00e866;
-}
-
-.loginBox {
-    position: absolute;
-    width: 520px;
-    left: 50%;
-    top: 50%;
-    margin-left: -260px;
-    margin-top: -235px;
-    padding: 35px 45px;
-    background: #101512;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
-    box-shadow: 0 0 35px #003d20;
-}
-
-.loginBrand {
+.loadingStatus {
+    margin-top: 10px;
     color: #00ff88;
     font-size: 11px;
     font-weight: bold;
     letter-spacing: 3px;
-    text-align: center;
-    margin-bottom: 14px;
 }
 
-.loginTitle {
-    color: white;
-    text-align: center;
-    font-size: 23px;
-    font-weight: bold;
-    margin-bottom: 8px;
-}
-
-.loginDescription {
-    color: #777777;
-    text-align: center;
-    font-size: 12px;
-    margin-bottom: 27px;
-}
-
-.inputLabel {
-    color: #aaaaaa;
-    font-size: 11px;
-    font-weight: bold;
-    letter-spacing: 1px;
-    margin-bottom: 8px;
-    display: block;
-}
-
-.loginInput {
-    display: block;
-    width: 100%;
-    height: 46px;
-    background: #ffffff;
-    color: #000000;
-    border: 1px solid #385043;
-    border-radius: 4px;
-    padding: 0 14px;
-    margin: 0 0 18px 0;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 16px;
-    outline: none;
-}
-
-.loginInput:focus {
-    border: 1px solid #00ff88;
-}
-
-.loginButton {
-    display: block;
-    width: 100%;
-    height: 45px;
-    background: #00c853;
-    border: none;
-    border-radius: 5px;
-    color: white;
-    font-size: 13px;
-    font-weight: bold;
-    cursor: pointer;
-}
-
-.loginButton:hover {
-    background: #00e866;
-}
-
-.cancelButton {
-    display: block;
-    width: 100%;
-    height: 40px;
-    margin-top: 10px;
-    background: #1a211d;
-    border: 1px solid #29382f;
-    border-radius: 5px;
-    color: #aaaaaa;
-    font-size: 12px;
-    cursor: pointer;
-}
-
-.cancelButton:hover {
-    color: white;
-    background: #222c26;
-}
-
-.loginError {
-    display: none;
-    color: #ff4444;
-    font-size: 11px;
-    text-align: center;
-    margin-top: 15px;
-    font-weight: bold;
-}
-
-.lockBox {
-    position: absolute;
-    width: 520px;
-    left: 50%;
-    top: 50%;
-    margin-left: -260px;
-    margin-top: -190px;
-    padding: 45px 35px;
-    text-align: center;
-    background: #0c1310;
-    border: 1px solid #ff3333;
-    border-radius: 8px;
-}
-
-.lockBrand {
-    color: #ff3333;
-    font-size: 10px;
-    font-weight: bold;
-    letter-spacing: 4px;
-    margin-bottom: 20px;
-}
-
-.lockTitle {
-    color: white;
-    font-size: 22px;
-    font-weight: bold;
-    margin-bottom: 18px;
-}
-
-.lockMessage {
-    color: #ff5555;
-    font-size: 13px;
-    line-height: 1.7;
-    font-weight: bold;
-}
-
-.lockSub {
-    color: #777777;
-    font-size: 11px;
-    margin-top: 20px;
-}
-
-.settingsBox {
-    position: absolute;
-    width: 560px;
-    left: 50%;
-    top: 50%;
-    margin-left: -280px;
-    margin-top: -230px;
-    padding: 30px;
-    background: #0c1310;
-    border: 1px solid #00ff88;
-    border-radius: 8px;
-}
-
-.settingsTitle {
-    color: #00ff88;
-    font-size: 21px;
-    font-weight: bold;
-    margin-bottom: 22px;
-}
-
-.settingRow {
-    display: table;
-    width: 100%;
-    height: 48px;
-    padding: 0 14px;
-    margin-bottom: 8px;
-    background: #0a0f0c;
-    border: 1px solid #19291f;
-    border-radius: 5px;
-}
-
-.settingName {
-    display: table-cell;
-    width: 190px;
-    color: #aaaaaa;
-    font-size: 11px;
-    font-weight: bold;
-    vertical-align: middle;
-    text-align: left;
-    letter-spacing: 1px;
-    white-space: nowrap;
-}
-
-.settingValue {
-    display: table-cell;
-    width: auto;
+.updateBadge {
+    display: inline-block;
+    margin-bottom: 16px;
+    padding: 4px 14px;
+    background: #0b2a1b;
+    border: 1px solid #1f6b46;
     color: #00ff88;
     font-size: 11px;
     font-weight: bold;
-    vertical-align: middle;
-    text-align: left;
-    padding-left: 20px;
-    white-space: nowrap;
+    letter-spacing: 3px;
 }
 
-.closeSettings {
-    width: 100%;
-    height: 42px;
-    margin-top: 15px;
-    background: #1a211d;
-    border: 1px solid #29382f;
-    border-radius: 5px;
-    color: #aaaaaa;
+.installTitle {
+    color: #00ff88;
+    font-size: 17px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.installSub {
+    color: #66776e;
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 12px;
+}
+
+.updateButton {
+    width: 180px;
+    height: 44px;
+    margin: 6px;
+    color: #ffffff;
     font-size: 12px;
     font-weight: bold;
+    letter-spacing: 2px;
     cursor: pointer;
 }
 
-.closeSettings:hover {
-    color: white;
-    background: #222c26;
+.updateNow {
+    background: #00d96a;
+    border: 0;
+    border-bottom: 3px solid #00a050;
+    color: #03130a;
 }
 
+.updateNow:hover {
+    background: #1fff8a;
+}
 
-/* WHATS NEW */
+.updateLater {
+    background: #101814;
+    border: 1px solid #2a4a3a;
+    color: #9fb0a7;
+}
+
+.updateLater:hover {
+    background: #17231c;
+    color: #ffffff;
+}
+
+.comingSoonOkButton {
+    width: 160px;
+    height: 44px;
+    background: #00d96a;
+    border: 0;
+    border-bottom: 3px solid #00a050;
+    color: #03130a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.comingSoonOkButton:hover {
+    background: #1fff8a;
+}
+
+/* What's new list */
 
 .whatsNewBox {
-    margin: 18px auto 20px auto;
-    width: 100%;
-    padding: 17px 20px;
-    background: #09110d;
+    margin: 0 0 20px 0;
+    padding: 16px 20px;
+    background: #08100c;
     border: 1px solid #1d4b34;
-    border-radius: 7px;
     text-align: left;
 }
 
@@ -696,17 +940,16 @@ html, body {
     color: #00ff88;
     font-size: 11px;
     font-weight: bold;
-    letter-spacing: 2px;
+    letter-spacing: 3px;
     margin-bottom: 12px;
     padding-bottom: 10px;
     border-bottom: 1px solid #183024;
 }
 
 .whatsNewContent {
-    color: #aaaaaa;
+    color: #b4c2bb;
     font-size: 12px;
     line-height: 1.8;
-    white-space: normal;
 }
 
 .whatsNewContent div {
@@ -716,11 +959,274 @@ html, body {
 .whatsNewBullet {
     color: #00ff88;
     font-weight: bold;
-    margin-right: 7px;
+    margin-right: 8px;
+}
+
+/* Login */
+
+.inputLabel {
+    display: block;
+    color: #9fb0a7;
+    font-size: 10px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+    text-align: left;
+}
+
+.loginInput {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin: 0 0 18px 0;
+    padding: 0 14px;
+    background: #101a15;
+    color: #ffffff;
+    border: 1px solid #2a4a3a;
+    font-size: 16px;
+    outline: none;
+}
+
+.loginInput:focus {
+    background: #0f1f17;
+    border: 1px solid #00ff88;
+}
+
+.loginButton {
+    display: block;
+    width: 100%;
+    height: 46px;
+    margin-top: 6px;
+    background: #00d96a;
+    border: 0;
+    border-bottom: 3px solid #00a050;
+    color: #03130a;
+    font-size: 13px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    cursor: pointer;
+}
+
+.loginButton:hover {
+    background: #1fff8a;
+}
+
+.cancelButton {
+    display: block;
+    width: 100%;
+    height: 42px;
+    margin-top: 10px;
+    background: #101814;
+    border: 1px solid #2a4a3a;
+    color: #9fb0a7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.cancelButton:hover {
+    color: #ffffff;
+    background: #17231c;
+}
+
+.loginError {
+    display: none;
+    color: #ff5a5a;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+    text-align: center;
+    margin-top: 16px;
+}
+
+/* Locked */
+
+.lockMessage {
+    color: #ff6b6b;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 1.7;
+    letter-spacing: 1px;
+}
+
+.lockSub {
+    color: #8a9a91;
+    font-size: 11px;
+    margin: 20px 0 24px 0;
+}
+
+.closeSettings {
+    display: block;
+    width: 100%;
+    height: 42px;
+    margin-top: 16px;
+    background: #101814;
+    border: 1px solid #2a4a3a;
+    color: #9fb0a7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    cursor: pointer;
+}
+
+.closeSettings:hover {
+    color: #ffffff;
+    background: #17231c;
+}
+
+/* Settings */
+
+.settingRow {
+    height: 46px;
+    line-height: 44px;
+    margin-bottom: 8px;
+    padding: 0 16px;
+    background: #08100c;
+    border: 1px solid #19291f;
+    text-align: left;
+}
+
+.settingName {
+    display: inline-block;
+    width: 200px;
+    color: #9fb0a7;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.settingValue {
+    color: #00ff88;
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+
+/* ============================================================
+   PART 2 : MODERN-ONLY EXTRAS
+   Everything below is optional decoration. If the engine does
+   not know a property it just ignores it and the flat look
+   above stays exactly as designed.
+   ============================================================ */
+
+.topbar {
+    background-image: linear-gradient(90deg, #0d1712 0%, #0a100d 55%, #0c1511 100%);
+}
+
+.topAccent {
+    box-shadow: 0 0 14px rgba(0, 255, 136, 0.55);
+}
+
+.logoMark {
+    border-radius: 4px;
+    box-shadow: 0 0 18px rgba(0, 255, 136, 0.35);
+}
+
+.avatar {
+    border-radius: 50%;
+}
+
+.onlineDot {
+    border-radius: 50%;
+    box-shadow: 0 0 8px rgba(0, 255, 136, 0.8);
+}
+
+.menuButton, .exitButton {
+    border-radius: 3px;
+}
+
+.menuActive {
+    background-image: linear-gradient(90deg, #12301f 0%, #0c1b14 100%);
+}
+
+.heroCard {
+    background-image: linear-gradient(115deg, #12281d 0%, #0d1511 48%, #0b100e 100%);
+    box-shadow: 0 22px 50px rgba(0, 0, 0, 0.5);
+}
+
+.nextCard {
+    background-image: linear-gradient(115deg, #15130c 0%, #0a100d 55%);
+}
+
+.cover {
+    background-image: linear-gradient(160deg, #11402c 0%, #07120c 78%);
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.55), 0 0 28px rgba(0, 255, 136, 0.14);
+}
+
+.coverSmall {
+    background-image: linear-gradient(160deg, #2a2412 0%, #0b0e0c 80%);
+}
+
+.coverV {
+    text-shadow: 0 0 26px rgba(0, 255, 136, 0.55);
+}
+
+.coverSmall .coverV {
+    text-shadow: 0 0 18px rgba(212, 172, 78, 0.45);
+}
+
+.chip, .chipGold, .ready, .error, .updateBadge {
+    border-radius: 3px;
+}
+
+.playButton, .nextButton, .updateButton, .loginButton, .cancelButton,
+.comingSoonOkButton, .closeSettings {
+    border-radius: 3px;
+}
+
+.playButton {
+    box-shadow: 0 8px 26px rgba(0, 255, 136, 0.25);
+}
+
+.statusTile, .infoCard {
+    border-radius: 3px;
+    background-image: linear-gradient(180deg, #0d1511 0%, #0a100d 100%);
+}
+
+.updateBox, .comingSoonBox, .loginBox, .lockBox, .settingsBox {
+    border-radius: 6px;
+    box-shadow: 0 0 70px rgba(0, 255, 136, 0.10), 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.lockBox {
+    box-shadow: 0 0 70px rgba(255, 59, 59, 0.12), 0 30px 80px rgba(0, 0, 0, 0.65);
+}
+
+.whatsNewBox, .settingRow, .loginInput {
+    border-radius: 3px;
+}
+
+.overlay {
+    background: rgba(4, 7, 6, 0.985);
+}
+
+.updateAnimation span {
+    animation: jgPulse 1.2s infinite ease-in-out;
+}
+
+.updateAnimation .d2 { animation-delay: 0.15s; }
+.updateAnimation .d3 { animation-delay: 0.30s; }
+.updateAnimation .d4 { animation-delay: 0.45s; }
+
+.onlineDot {
+    animation: jgBlink 2.4s infinite ease-in-out;
+}
+
+@keyframes jgPulse {
+    0%   { opacity: 0.25; }
+    50%  { opacity: 1; }
+    100% { opacity: 0.25; }
+}
+
+@keyframes jgBlink {
+    0%   { opacity: 1; }
+    50%  { opacity: 0.35; }
+    100% { opacity: 1; }
 }
 
 </style>
-
 
 <script language="VBScript">
 
@@ -771,6 +1277,19 @@ Dim settingsLocked
 Dim restartFlagFile
 
 
+'========================================================
+' EXTRAS: WI-FI INDICATOR, SETTINGS FILE, PREVIOUS VERSION
+'========================================================
+
+Dim dataFolder
+Dim settingsFile
+Dim backupFile
+Dim backupVersionFile
+Dim restoreScriptFile
+Dim wifiFile
+Dim wifiEnabled
+
+
 Set shell = CreateObject("WScript.Shell")
 Set fso = CreateObject("Scripting.FileSystemObject")
 
@@ -779,7 +1298,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 ' VERSION
 '========================================================
 
-launcherVersion = "7.7"
+launcherVersion = "7.1"
 updateVersion = ""
 
 githubVersionText = ""
@@ -872,6 +1391,27 @@ failedAttempts = 0
 settingsLocked = False
 
 
+dataFolder = _
+shell.ExpandEnvironmentStrings("%APPDATA%") & _
+"\JaidenGaming"
+
+settingsFile = dataFolder & "\settings.ini"
+
+backupFile = dataFolder & "\previous_launcher.hta"
+
+backupVersionFile = dataFolder & "\previous_version.txt"
+
+restoreScriptFile = _
+fso.GetParentFolderName(launcherPath) & _
+"\RestorePreviousLauncher.vbs"
+
+wifiFile = _
+shell.ExpandEnvironmentStrings("%TEMP%") & _
+"\jg_wifi.txt"
+
+wifiEnabled = True
+
+
 '========================================================
 ' WINDOW LOAD
 '========================================================
@@ -883,6 +1423,8 @@ Sub Window_OnLoad
     SetVersionDisplay
 
     window.setTimeout "AutoOpenUpdates", 1200
+
+    InitExtras
 
 End Sub
 
@@ -1699,6 +2241,11 @@ Sub InstallDownloadedUpdate
     errorText = ""
 
 
+    ' Keep the launcher that is running now, so it can be
+    ' restored from the menu if the new version has a problem.
+    BackupCurrentLauncher
+
+
     tempInstall = _
         launcherPath & ".new"
 
@@ -2338,6 +2885,613 @@ Sub SetVersionDisplay
 
 End Sub
 
+
+'========================================================
+' EXTRAS - START UP
+'
+' Everything below is optional. Every routine has its own
+' error handling, so a problem here can never stop the
+' launcher, the game start or the update system.
+'========================================================
+
+Sub InitExtras
+
+    On Error Resume Next
+
+    LoadSettings
+
+    ApplyWifiVisibility
+
+    UpdateWifiButton
+
+    WifiTick
+
+    Err.Clear
+
+End Sub
+
+
+'========================================================
+' EXTRAS - SETTINGS FILE (remembers the Wi-Fi ON/OFF choice)
+'========================================================
+
+Sub EnsureDataFolder
+
+    On Error Resume Next
+
+    If Not fso.FolderExists(dataFolder) Then
+
+        fso.CreateFolder dataFolder
+
+    End If
+
+    Err.Clear
+
+End Sub
+
+
+Sub LoadSettings
+
+    Dim ts
+    Dim line
+
+    On Error Resume Next
+
+    If fso.FileExists(settingsFile) Then
+
+        Set ts = fso.OpenTextFile(settingsFile, 1, False)
+
+        Do While Not ts.AtEndOfStream
+
+            line = LCase(Trim(ts.ReadLine))
+
+            If line = "wifi=off" Then
+                wifiEnabled = False
+            End If
+
+            If line = "wifi=on" Then
+                wifiEnabled = True
+            End If
+
+        Loop
+
+        ts.Close
+
+        Set ts = Nothing
+
+    End If
+
+    Err.Clear
+
+End Sub
+
+
+Sub SaveSettings
+
+    Dim ts
+
+    On Error Resume Next
+
+    EnsureDataFolder
+
+    Set ts = fso.CreateTextFile(settingsFile, True)
+
+    If wifiEnabled = True Then
+        ts.WriteLine "wifi=on"
+    Else
+        ts.WriteLine "wifi=off"
+    End If
+
+    ts.Close
+
+    Set ts = Nothing
+
+    Err.Clear
+
+End Sub
+
+
+'========================================================
+' EXTRAS - WI-FI SIGNAL INDICATOR
+'
+' Asks Windows (netsh wlan) every few seconds, in a hidden
+' window, and colours the signal bars:
+'   GREEN = strong, ORANGE = medium, RED = weak.
+'========================================================
+
+Sub WifiTick
+
+    On Error Resume Next
+
+    If wifiEnabled = True Then
+
+        StartWifiCheck
+
+    End If
+
+    window.setTimeout "WifiTick", 6000
+
+    Err.Clear
+
+End Sub
+
+
+Sub StartWifiCheck
+
+    Dim cmd
+
+    On Error Resume Next
+
+    If fso.FileExists(wifiFile) Then
+
+        fso.DeleteFile wifiFile, True
+
+    End If
+
+    Err.Clear
+
+    cmd = "cmd.exe /c netsh wlan show interfaces > " & _
+          Chr(34) & wifiFile & Chr(34)
+
+    shell.Run cmd, 0, False
+
+    window.setTimeout "ReadWifiResult", 1500
+
+    Err.Clear
+
+End Sub
+
+
+Sub ReadWifiResult
+
+    Dim ts
+    Dim text
+    Dim pct
+
+    text = ""
+
+    On Error Resume Next
+
+    If wifiEnabled = False Then
+        Exit Sub
+    End If
+
+    If fso.FileExists(wifiFile) Then
+
+        Set ts = fso.OpenTextFile(wifiFile, 1, False)
+
+        text = ts.ReadAll
+
+        ts.Close
+
+        Set ts = Nothing
+
+    End If
+
+    If Err.Number <> 0 Then
+        Err.Clear
+        Exit Sub
+    End If
+
+    ' Empty file = Windows has not answered yet, keep last reading.
+    If Len(text) = 0 Then
+        Exit Sub
+    End If
+
+    pct = ParseWifiSignal(text)
+
+    SetWifiDisplay pct
+
+    Err.Clear
+
+End Sub
+
+
+' Returns the signal percentage (0-100) of the connected
+' Wi-Fi network, or -1 when Wi-Fi is off / not connected.
+' Works on any Windows language: it only looks for a
+' "something : 87%" line, which only exists when connected.
+
+Function ParseWifiSignal(text)
+
+    Dim lines
+    Dim i
+    Dim line
+    Dim p
+    Dim value
+    Dim num
+
+    ParseWifiSignal = -1
+
+    lines = Split(Replace(text, vbCr, ""), vbLf)
+
+    For i = 0 To UBound(lines)
+
+        line = Trim(lines(i))
+
+        p = InStr(line, ":")
+
+        If p > 0 Then
+
+            value = Trim(Mid(line, p + 1))
+
+            If Len(value) > 1 Then
+
+                If Right(value, 1) = "%" Then
+
+                    num = Left(value, Len(value) - 1)
+
+                    If IsNumeric(num) Then
+
+                        ParseWifiSignal = CInt(num)
+
+                        Exit Function
+
+                    End If
+
+                End If
+
+            End If
+
+        End If
+
+    Next
+
+End Function
+
+
+Sub SetWifiDisplay(pct)
+
+    Dim lit
+    Dim barColor
+    Dim label
+    Dim tip
+    Dim i
+    Dim bar
+
+    On Error Resume Next
+
+    If pct < 0 Then
+
+        lit = 0
+        barColor = "#66776e"
+        label = "NO WI-FI"
+        tip = "Wi-Fi is off or not connected"
+
+    Else
+
+        If pct >= 60 Then
+            barColor = "#00ff88"
+            tip = "Wi-Fi signal: strong"
+        ElseIf pct >= 35 Then
+            barColor = "#ff9f1a"
+            tip = "Wi-Fi signal: medium"
+        Else
+            barColor = "#ff4d4d"
+            tip = "Wi-Fi signal: weak"
+        End If
+
+        If pct >= 75 Then
+            lit = 4
+        ElseIf pct >= 50 Then
+            lit = 3
+        ElseIf pct >= 25 Then
+            lit = 2
+        Else
+            lit = 1
+        End If
+
+        label = "WI-FI " & pct & "%"
+
+    End If
+
+
+    For i = 1 To 4
+
+        Set bar = document.getElementById("wifiBar" & i)
+
+        If i <= lit Then
+            bar.style.backgroundColor = barColor
+        Else
+            bar.style.backgroundColor = "#26332c"
+        End If
+
+    Next
+
+    Set bar = Nothing
+
+    document.getElementById("wifiText").innerHTML = label
+
+    document.getElementById("wifiText").style.color = barColor
+
+    document.getElementById("wifiBox").title = tip
+
+    Err.Clear
+
+End Sub
+
+
+Sub ApplyWifiVisibility
+
+    On Error Resume Next
+
+    If wifiEnabled = True Then
+        document.getElementById("wifiBox").style.display = "block"
+    Else
+        document.getElementById("wifiBox").style.display = "none"
+    End If
+
+    Err.Clear
+
+End Sub
+
+
+Sub UpdateWifiButton
+
+    On Error Resume Next
+
+    If wifiEnabled = True Then
+
+        document.getElementById("wifiToggleButton").innerHTML = _
+            "WI-FI SIGNAL: ON"
+
+        document.getElementById("wifiToggleButton").className = _
+            "menuButton menuOn"
+
+    Else
+
+        document.getElementById("wifiToggleButton").innerHTML = _
+            "WI-FI SIGNAL: OFF"
+
+        document.getElementById("wifiToggleButton").className = _
+            "menuButton"
+
+    End If
+
+    Err.Clear
+
+End Sub
+
+
+Sub ToggleWifi
+
+    On Error Resume Next
+
+    If wifiEnabled = True Then
+
+        wifiEnabled = False
+
+    Else
+
+        wifiEnabled = True
+
+        StartWifiCheck
+
+    End If
+
+    ApplyWifiVisibility
+
+    UpdateWifiButton
+
+    SaveSettings
+
+    Err.Clear
+
+End Sub
+
+
+'========================================================
+' EXTRAS - PREVIOUS VERSION (BACKUP + RESTORE)
+'
+' Before every update is installed, the launcher that is
+' running now is copied to
+'   %APPDATA%\JaidenGaming\previous_launcher.hta
+' If the new version misbehaves, RESTORE PREVIOUS in the
+' menu puts the old one back. A stand-alone
+' RestorePreviousLauncher.vbs is also saved next to the
+' launcher, for the case where the new launcher cannot
+' even open.
+'========================================================
+
+Sub BackupCurrentLauncher
+
+    Dim ts
+
+    On Error Resume Next
+
+    EnsureDataFolder
+
+    Err.Clear
+
+    If fso.FileExists(launcherPath) Then
+
+        fso.CopyFile launcherPath, backupFile, True
+
+        If Err.Number = 0 Then
+
+            Set ts = fso.CreateTextFile(backupVersionFile, True)
+
+            ts.Write launcherVersion
+
+            ts.Close
+
+            Set ts = Nothing
+
+            Set ts = fso.CreateTextFile(restoreScriptFile, True)
+
+            ts.Write BuildRestoreScript(False)
+
+            ts.Close
+
+            Set ts = Nothing
+
+        End If
+
+    End If
+
+    Err.Clear
+
+End Sub
+
+
+Function BuildRestoreScript(deleteSelf)
+
+    Dim q
+    Dim code
+
+    q = Chr(34)
+
+    code = ""
+
+    code = code & "Set fso = CreateObject(" & q & "Scripting.FileSystemObject" & q & ")" & vbCrLf
+    code = code & "Set sh = CreateObject(" & q & "WScript.Shell" & q & ")" & vbCrLf
+    code = code & "WScript.Sleep 2500" & vbCrLf
+
+    code = code & "If Not fso.FileExists(" & q & backupFile & q & ") Then" & vbCrLf
+    code = code & "MsgBox " & q & "No previous launcher backup was found." & q & ", 16, " & q & "JAIDEN GAMING" & q & vbCrLf
+    code = code & "WScript.Quit" & vbCrLf
+    code = code & "End If" & vbCrLf
+
+    code = code & "On Error Resume Next" & vbCrLf
+    code = code & "fso.CopyFile " & q & backupFile & q & ", " & q & launcherPath & q & ", True" & vbCrLf
+
+    code = code & "If Err.Number <> 0 Then" & vbCrLf
+    code = code & "MsgBox " & q & "Restore failed: " & q & " & Err.Description, 16, " & q & "JAIDEN GAMING" & q & vbCrLf
+    code = code & "WScript.Quit" & vbCrLf
+    code = code & "End If" & vbCrLf
+
+    code = code & "WScript.Sleep 1000" & vbCrLf
+    code = code & "sh.Run " & q & "mshta.exe " & q & " & Chr(34) & " & q & launcherPath & q & " & Chr(34), 1, False" & vbCrLf
+
+    If deleteSelf = True Then
+
+        code = code & "WScript.Sleep 4000" & vbCrLf
+        code = code & "If fso.FileExists(WScript.ScriptFullName) Then" & vbCrLf
+        code = code & "fso.DeleteFile WScript.ScriptFullName, True" & vbCrLf
+        code = code & "End If" & vbCrLf
+
+    End If
+
+    BuildRestoreScript = code
+
+End Function
+
+
+Function ReadFirstLine(path)
+
+    Dim ts
+
+    ReadFirstLine = ""
+
+    On Error Resume Next
+
+    If fso.FileExists(path) Then
+
+        Set ts = fso.OpenTextFile(path, 1, False)
+
+        If Not ts.AtEndOfStream Then
+            ReadFirstLine = Trim(ts.ReadLine)
+        End If
+
+        ts.Close
+
+        Set ts = Nothing
+
+    End If
+
+    Err.Clear
+
+End Function
+
+
+Sub RestorePreviousVersion
+
+    Dim answer
+    Dim prevVersion
+    Dim tempVbs
+    Dim ts
+
+    If Not fso.FileExists(backupFile) Then
+
+        MsgBox _
+            "No previous version is stored yet." & vbCrLf & vbCrLf & _
+            "A backup is saved automatically every time " & _
+            "the launcher installs an update.", _
+            vbInformation, _
+            "JAIDEN GAMING"
+
+        Exit Sub
+
+    End If
+
+
+    If fso.GetFile(backupFile).Size < 1000 Then
+
+        MsgBox _
+            "The stored backup looks damaged and was not used.", _
+            vbCritical, _
+            "JAIDEN GAMING"
+
+        Exit Sub
+
+    End If
+
+
+    prevVersion = ReadFirstLine(backupVersionFile)
+
+    If prevVersion = "" Then
+        prevVersion = "unknown"
+    End If
+
+
+    answer = MsgBox( _
+        "Go back to the previous launcher version?" & _
+        vbCrLf & vbCrLf & _
+        "Current:  v" & launcherVersion & vbCrLf & _
+        "Previous: v" & prevVersion & vbCrLf & vbCrLf & _
+        "The launcher will close and reopen by itself.", _
+        vbYesNo + vbQuestion, _
+        "RESTORE PREVIOUS VERSION")
+
+    If answer <> vbYes Then
+        Exit Sub
+    End If
+
+
+    tempVbs = _
+        shell.ExpandEnvironmentStrings("%TEMP%") & _
+        "\JaidenGamingRestore.vbs"
+
+    On Error Resume Next
+
+    Set ts = fso.CreateTextFile(tempVbs, True)
+
+    ts.Write BuildRestoreScript(True)
+
+    ts.Close
+
+    If Err.Number <> 0 Then
+
+        MsgBox _
+            "Could not prepare the restore: " & Err.Description, _
+            vbCritical, _
+            "JAIDEN GAMING"
+
+        Err.Clear
+
+        Exit Sub
+
+    End If
+
+    On Error GoTo 0
+
+    shell.Run "wscript.exe """ & tempVbs & """", 0, False
+
+    window.close
+
+End Sub
+
+
 </script>
 
 </head>
@@ -2346,31 +3500,41 @@ End Sub
 <body>
 
 
-<!-- TOP BAR -->
+<!-- ==================== TOP BAR ==================== -->
 
 <div class="topbar">
 
-    <div class="brand">
-        JAIDEN
-        <span class="brandSub">GAMING</span>
+    <div class="logoMark">J</div>
+
+    <div class="brand">JAIDEN<span class="brandSub">GAMING</span></div>
+
+    <div class="brandTag">GAME LAUNCHER</div>
+
+    <div id="wifiBox" class="wifiBox" title="Wi-Fi signal">
+
+        <div class="wifiBars"><span id="wifiBar1" class="wb wb1"></span><span id="wifiBar2" class="wb wb2"></span><span id="wifiBar3" class="wb wb3"></span><span id="wifiBar4" class="wb wb4"></span></div>
+
+        <div id="wifiText" class="wifiText">SCANNING</div>
+
     </div>
 
     <div class="userArea">
 
-        <div class="userName">
-            JAIDEN
-        </div>
+        <div class="avatar">J</div>
 
-        <div class="online">
-            ONLINE
+        <div class="userText">
+            <div class="userName">JAIDEN</div>
+            <div class="online"><span class="onlineDot"></span>ONLINE</div>
         </div>
 
     </div>
 
+    <div class="topAccent"></div>
+
 </div>
 
 
-<!-- SIDEBAR -->
+<!-- ==================== SIDEBAR ==================== -->
 
 <div class="sidebar">
 
@@ -2400,12 +3564,29 @@ End Sub
     </button>
 
 
+    <button id="wifiToggleButton"
+            class="menuButton menuOn"
+            onclick="ToggleWifi">
+
+        WI-FI SIGNAL: ON
+
+    </button>
+
+
     <div class="menuLine"></div>
 
 
     <div class="menuHeader">
         SYSTEM
     </div>
+
+
+    <button class="menuButton"
+            onclick="RestorePreviousVersion">
+
+        RESTORE PREVIOUS
+
+    </button>
 
 
     <button class="menuButton"
@@ -2434,9 +3615,11 @@ End Sub
 </div>
 
 
-<!-- MAIN CONTENT -->
+<!-- ==================== MAIN CONTENT ==================== -->
 
 <div class="content">
+
+<div class="page">
 
     <div class="smallTitle">
         JAIDEN GAMING / DASHBOARD
@@ -2447,138 +3630,251 @@ End Sub
         GAMING <span>CENTER</span>
     </div>
 
+    <div class="titleBar"></div>
 
-    <div class="gameCard">
 
-        <div class="gameLabel">
-            AVAILABLE GAME
+    <!-- GTA V -->
+
+    <div class="heroCard">
+
+        <div class="cTL1"></div>
+        <div class="cTL2"></div>
+        <div class="cBR1"></div>
+        <div class="cBR2"></div>
+
+        <div class="cover">
+            <div class="coverTop">GRAND THEFT AUTO</div>
+            <div class="coverV">V</div>
+            <div class="coverBottom">ROLEPLAY</div>
         </div>
 
+        <div class="heroBody">
 
-        <div class="gameName">
-            GRAND THEFT AUTO V
+            <div class="gameLabel">
+                AVAILABLE GAME
+            </div>
+
+            <div class="gameName">
+                GRAND THEFT AUTO V
+            </div>
+
+            <div class="gameDescription">
+                Roleplay launcher with SJ Gaming
+            </div>
+
+            <div class="chips">
+                <span class="chip">ROLEPLAY</span><span class="chip">SJ GAMING</span><span class="chip">AUTO UPDATE</span>
+            </div>
+
+            <div class="playRow">
+
+                <button id="playButton"
+                        class="playButton"
+                        onclick="PlayGame">
+
+                    PLAY GAME
+
+                </button>
+
+                <span class="playHint">SJ GAMING STARTS AUTOMATICALLY</span>
+
+            </div>
+
         </div>
 
-
-        <div class="gameDescription">
-            Roleplay launcher with SJ Gaming
-        </div>
-
-
-        <button id="playButton"
-                class="playButton"
-                onclick="PlayGame">
-
-            PLAY GAME
-
-        </button>
-
-    </div>
-
-
-    <div class="gameCard"
-         style="margin-top: 16px;">
-
-        <div class="gameLabel">
-            UPCOMING GAME
-        </div>
-
-
-        <div class="gameName">
-            GRAND THEFT AUTO VI
-        </div>
-
-
-        <div class="gameDescription">
-            Coming soon on SJ Gaming
-        </div>
-
-
-        <button id="playButtonVI"
-                class="playButton"
-                onclick="PlayGameVI">
-
-            PLAY GAME
-
-        </button>
+        <div class="clr"></div>
 
     </div>
 
 
     <!-- STATUS -->
 
-    <div class="statusPanel">
+    <div class="sectionLabel">
+        SYSTEM STATUS
+    </div>
 
-        <div class="statusHeader">
-            SYSTEM STATUS
+    <table class="grid" cellspacing="0" cellpadding="0" border="0">
+    <tr>
+
+        <td class="gridCell">
+
+            <div class="statusTile">
+
+                <div class="statusName">
+                    GRAND THEFT AUTO V
+                </div>
+
+                <div class="statusSub">
+                    Game executable
+                </div>
+
+                <div id="gtaStatus" class="statusValue">
+                    CHECKING...
+                </div>
+
+            </div>
+
+        </td>
+
+        <td class="gridGap"></td>
+
+        <td class="gridCell">
+
+            <div class="statusTile">
+
+                <div class="statusName">
+                    SJ GAMING
+                </div>
+
+                <div class="statusSub">
+                    Gaming component
+                </div>
+
+                <div id="sjStatus" class="statusValue">
+                    CHECKING...
+                </div>
+
+            </div>
+
+        </td>
+
+    </tr>
+    </table>
+
+
+    <!-- GTA VI -->
+
+    <div class="sectionLabel">
+        NEXT RELEASE
+    </div>
+
+    <div class="nextCard">
+
+        <div class="coverSmall">
+            <div class="coverTop">GTA</div>
+            <div class="coverV">VI</div>
+            <div class="coverBottom">SOON</div>
         </div>
 
+        <div class="nextBody">
 
-        <div class="statusRow">
+            <div class="gameLabelDim">
+                UPCOMING GAME
+            </div>
 
-            <span class="statusName">
-                GRAND THEFT AUTO V
-            </span>
+            <div class="gameNameSmall">
+                GRAND THEFT AUTO VI
+            </div>
 
+            <div class="gameDescription">
+                Coming soon on SJ Gaming
+            </div>
 
-            <span id="gtaStatus">
-                CHECKING...
-            </span>
+            <div class="nextRow">
+
+                <button id="playButtonVI"
+                        class="nextButton"
+                        onclick="PlayGameVI">
+
+                    PLAY GAME
+
+                </button>
+
+            </div>
 
         </div>
 
-
-        <div class="statusRow">
-
-            <span class="statusName">
-                SJ GAMING
-            </span>
-
-
-            <span id="sjStatus">
-                CHECKING...
-            </span>
-
-        </div>
+        <div class="clr"></div>
 
     </div>
 
 
     <!-- INFO -->
 
-    <div class="infoContainer">
-
-        <div class="infoCard">
-
-            <div class="infoTitle">
-                DEVELOPED BY
-            </div>
-
-
-            <div class="infoValue">
-                SJ GAMING
-            </div>
-
-        </div>
-
+    <div class="sectionLabel">
+        ABOUT
     </div>
+
+    <table class="grid" cellspacing="0" cellpadding="0" border="0">
+    <tr>
+
+        <td class="gridCell">
+
+            <div class="infoCard">
+
+                <div class="infoTitle">
+                    DEVELOPED BY
+                </div>
+
+                <div class="infoValue">
+                    SJ GAMING
+                </div>
+
+            </div>
+
+        </td>
+
+        <td class="gridGap"></td>
+
+        <td class="gridCell">
+
+            <div class="infoCard">
+
+                <div class="infoTitle">
+                    MODE
+                </div>
+
+                <div class="infoValue">
+                    ROLEPLAY
+                </div>
+
+            </div>
+
+        </td>
+
+        <td class="gridGap"></td>
+
+        <td class="gridCell">
+
+            <div class="infoCard">
+
+                <div class="infoTitle">
+                    UPDATES
+                </div>
+
+                <div class="infoValue">
+                    AUTOMATIC
+                </div>
+
+            </div>
+
+        </td>
+
+    </tr>
+    </table>
 
 
     <div class="footer">
 
-        JAIDEN GAMING DASHBOARD -
-        DEVELOPED BY SJ GAMING -
-        VERSION <span id="footerVersion">7.7</span>
+        JAIDEN GAMING DASHBOARD &middot;
+        DEVELOPED BY SJ GAMING &middot;
+        VERSION <span id="footerVersion">7.1</span>
 
     </div>
 
 </div>
 
+</div>
 
-<!-- COMING SOON -->
+
+<!-- ==================== COMING SOON ==================== -->
 
 <div id="comingSoonOverlay"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="comingSoonBox">
 
@@ -2586,6 +3882,7 @@ End Sub
             JAIDEN GAMING
         </div>
 
+        <div class="modalLine"></div>
 
         <div class="comingSoonTitle">
             COMING SOON
@@ -2606,13 +3903,21 @@ End Sub
 
     </div>
 
+</td>
+</tr>
+</table>
+
 </div>
 
 
-<!-- GAME LOADING -->
+<!-- ==================== GAME LOADING ==================== -->
 
 <div id="loadingScreen"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="updateBox">
 
@@ -2620,6 +3925,7 @@ End Sub
             JAIDEN GAMING
         </div>
 
+        <div class="modalLine"></div>
 
         <div class="updateTitle">
             Enjoy The Game Jaiden!
@@ -2633,16 +3939,16 @@ End Sub
 
         <div class="updateAnimation">
 
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+            <span class="d1"></span>
+            <span class="d2"></span>
+            <span class="d3"></span>
+            <span class="d4"></span>
 
         </div>
 
 
         <div id="loadingStatus"
-             style="color:#00ff88;font-size:11px;margin-top:10px;">
+             class="loadingStatus">
 
             PREPARING GAME...
 
@@ -2650,13 +3956,21 @@ End Sub
 
     </div>
 
+</td>
+</tr>
+</table>
+
 </div>
 
 
-<!-- UPDATE CENTER -->
+<!-- ==================== UPDATE CENTER ==================== -->
 
 <div id="updateOverlay"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="updateBox">
 
@@ -2664,6 +3978,7 @@ End Sub
             JAIDEN GAMING
         </div>
 
+        <div class="modalLine"></div>
 
         <div class="updateTitle">
             UPDATE CENTER
@@ -2681,10 +3996,10 @@ End Sub
         <div id="updateChecking"
              class="updateAnimation">
 
-            <span></span>
-            <span></span>
-            <span></span>
-            <span></span>
+            <span class="d1"></span>
+            <span class="d2"></span>
+            <span class="d3"></span>
+            <span class="d4"></span>
 
         </div>
 
@@ -2692,14 +4007,8 @@ End Sub
         <div id="updateAvailable"
              style="display:none;">
 
-            <div style="
-                color:#00ff88;
-                font-size:18px;
-                font-weight:bold;
-                margin-bottom:5px;">
-
-                NEW VERSION AVAILABLE
-
+            <div class="updateBadge">
+                READY TO INSTALL
             </div>
 
 
@@ -2746,28 +4055,22 @@ End Sub
 
             <div class="updateAnimation">
 
-                <span></span>
-                <span></span>
-                <span></span>
-                <span></span>
+                <span class="d1"></span>
+                <span class="d2"></span>
+                <span class="d3"></span>
+                <span class="d4"></span>
 
             </div>
 
 
-            <div style="
-                color:#00ff88;
-                font-size:18px;
-                font-weight:bold;">
+            <div class="installTitle">
 
                 INSTALLING UPDATE...
 
             </div>
 
 
-            <div style="
-                color:#777777;
-                font-size:11px;
-                margin-top:12px;">
+            <div class="installSub">
 
                 Downloading from SJ Server...
 
@@ -2779,21 +4082,14 @@ End Sub
         <div id="updateCompleted"
              style="display:none;">
 
-            <div style="
-                color:#00ff88;
-                font-size:20px;
-                font-weight:bold;
-                letter-spacing:2px;">
+            <div class="installTitle">
 
                 UPDATE COMPLETED
 
             </div>
 
 
-            <div style="
-                color:#777777;
-                font-size:11px;
-                margin-top:12px;">
+            <div class="installSub">
 
                 Restarting JAIDEN GAMING...
 
@@ -2803,13 +4099,21 @@ End Sub
 
     </div>
 
+</td>
+</tr>
+</table>
+
 </div>
 
 
-<!-- LOGIN -->
+<!-- ==================== LOGIN ==================== -->
 
 <div id="loginOverlay"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="loginBox">
 
@@ -2817,6 +4121,7 @@ End Sub
             JAIDEN GAMING SECURITY
         </div>
 
+        <div class="modalLine"></div>
 
         <div class="loginTitle">
             ADMIN ACCESS
@@ -2887,13 +4192,21 @@ End Sub
 
     </div>
 
+</td>
+</tr>
+</table>
+
 </div>
 
 
-<!-- SECURITY LOCK -->
+<!-- ==================== SECURITY LOCK ==================== -->
 
 <div id="lockOverlay"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="lockBox">
 
@@ -2901,6 +4214,7 @@ End Sub
             JAIDEN GAMING SECURITY
         </div>
 
+        <div class="modalLine"></div>
 
         <div class="lockTitle">
             ADMIN ACCESS LOCKED
@@ -2932,13 +4246,21 @@ End Sub
 
     </div>
 
+</td>
+</tr>
+</table>
+
 </div>
 
 
-<!-- SETTINGS -->
+<!-- ==================== SETTINGS ==================== -->
 
 <div id="settingsOverlay"
      class="overlay">
+
+<table class="ovTable" cellspacing="0" cellpadding="0" border="0">
+<tr>
+<td class="ovCell" align="center" valign="middle">
 
     <div class="settingsBox">
 
@@ -2999,7 +4321,7 @@ End Sub
             <span id="settingsVersion"
                   class="settingValue">
 
-                7.7
+                7.1
 
             </span>
 
@@ -3014,6 +4336,10 @@ End Sub
         </button>
 
     </div>
+
+</td>
+</tr>
+</table>
 
 </div>
 
