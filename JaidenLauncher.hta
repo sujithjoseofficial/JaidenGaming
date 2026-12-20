@@ -13,7 +13,7 @@
     SYSMENU="yes"
     SCROLL="yes"
     INNERBORDER="no"
-    WINDOWSTATE="normal"
+    WINDOWSTATE="maximize"
     MINIMIZEBUTTON="yes"
     MAXIMIZEBUTTON="yes"
 >
@@ -56,8 +56,7 @@ button, input {
 }
 
 /* thin bars and lines: stop old engines from adding extra height */
-.topAccent, .titleBar, .menuLine, .modalLine,
-.cTL1, .cTL2, .cBR1, .cBR2 {
+.topAccent, .titleBar, .menuLine, .modalLine {
     font-size: 0;
     line-height: 0;
     overflow: hidden;
@@ -79,9 +78,10 @@ button, input {
 .topbar {
     position: absolute;
     left: 0;
-    right: 0;
     top: 0;
+    width: 100%;
     height: 64px;
+    z-index: 20;
     background: #0a100d;
     border-bottom: 1px solid #17261d;
 }
@@ -244,12 +244,13 @@ button, input {
 .sidebar {
     position: absolute;
     left: 0;
-    top: 64px;
-    bottom: 0;
+    top: 0;
     width: 220px;
+    height: 100%;
+    z-index: 10;
     background: #080d0b;
     border-right: 1px solid #16241c;
-    padding-top: 8px;
+    padding-top: 72px;
 }
 
 .menuHeader {
@@ -335,10 +336,10 @@ button, input {
 
 .content {
     position: absolute;
-    left: 220px;
-    right: 0;
-    top: 64px;
-    bottom: 0;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
     overflow-y: auto;
     overflow-x: hidden;
     background: #060908;
@@ -353,8 +354,8 @@ button, input {
 }
 
 .page {
-    margin: 0 34px;
-    padding: 28px 0 18px 0;
+    margin: 0 34px 0 254px;
+    padding: 92px 0 18px 0;
 }
 
 .smallTitle {
@@ -410,11 +411,6 @@ button, input {
     background: #0a100d;
     border: 1px solid #1a2a21;
 }
-
-.cTL1 { position: absolute; left: 0; top: 0; width: 18px; height: 2px; background: #00ff88; }
-.cTL2 { position: absolute; left: 0; top: 0; width: 2px; height: 18px; background: #00ff88; }
-.cBR1 { position: absolute; right: 0; bottom: 0; width: 18px; height: 2px; background: #00ff88; }
-.cBR2 { position: absolute; right: 0; bottom: 0; width: 2px; height: 18px; background: #00ff88; }
 
 .cover {
     float: left;
@@ -633,7 +629,7 @@ button, input {
 }
 
 .gridGap {
-    width: 14px;
+    width: 2%;
 }
 
 .statusTile {
@@ -1298,7 +1294,7 @@ Set fso = CreateObject("Scripting.FileSystemObject")
 ' VERSION
 '========================================================
 
-launcherVersion = "8.1"
+launcherVersion = "8.2"
 updateVersion = ""
 
 githubVersionText = ""
@@ -3637,11 +3633,6 @@ End Sub
 
     <div class="heroCard">
 
-        <div class="cTL1"></div>
-        <div class="cTL2"></div>
-        <div class="cBR1"></div>
-        <div class="cBR2"></div>
-
         <div class="cover">
             <div class="coverTop">GRAND THEFT AUTO</div>
             <div class="coverV">V</div>
@@ -3696,7 +3687,7 @@ End Sub
     <table class="grid" cellspacing="0" cellpadding="0" border="0">
     <tr>
 
-        <td class="gridCell">
+        <td class="gridCell" width="49%">
 
             <div class="statusTile">
 
@@ -3716,9 +3707,9 @@ End Sub
 
         </td>
 
-        <td class="gridGap"></td>
+        <td class="gridGap" width="2%"></td>
 
-        <td class="gridCell">
+        <td class="gridCell" width="49%">
 
             <div class="statusTile">
 
@@ -3798,7 +3789,7 @@ End Sub
     <table class="grid" cellspacing="0" cellpadding="0" border="0">
     <tr>
 
-        <td class="gridCell">
+        <td class="gridCell" width="32%">
 
             <div class="infoCard">
 
@@ -3814,9 +3805,9 @@ End Sub
 
         </td>
 
-        <td class="gridGap"></td>
+        <td class="gridGap" width="2%"></td>
 
-        <td class="gridCell">
+        <td class="gridCell" width="32%">
 
             <div class="infoCard">
 
@@ -3832,9 +3823,9 @@ End Sub
 
         </td>
 
-        <td class="gridGap"></td>
+        <td class="gridGap" width="2%"></td>
 
-        <td class="gridCell">
+        <td class="gridCell" width="32%">
 
             <div class="infoCard">
 
@@ -3858,7 +3849,7 @@ End Sub
 
         JAIDEN GAMING DASHBOARD &middot;
         DEVELOPED BY SJ GAMING &middot;
-        VERSION <span id="footerVersion">8.1</span>
+        VERSION <span id="footerVersion">8.2</span>
 
     </div>
 
@@ -4321,7 +4312,7 @@ End Sub
             <span id="settingsVersion"
                   class="settingValue">
 
-                8.1
+                8.2
 
             </span>
 
